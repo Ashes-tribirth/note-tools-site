@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T13:18:53.415695+00:00",
+  "generatedAt": "2026-11-29T22:39:36.886414+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-11-22",
-      "end": "2026-11-28",
-      "previousStart": "2026-11-15",
-      "previousEnd": "2026-11-21",
+      "start": "2026-11-23",
+      "end": "2026-11-29",
+      "previousStart": "2026-11-16",
+      "previousEnd": "2026-11-22",
       "current": {
-        "users": 3,
-        "sessions": 5,
-        "views": 10,
+        "users": 4,
+        "sessions": 6,
+        "views": 11,
         "searches": 2,
         "clicks": 0
       },
@@ -23,13 +23,6 @@
         "clicks": 0
       },
       "daily": [
-        {
-          "date": "2026-11-22",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-23",
           "users": 0,
@@ -71,6 +64,13 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-11-29",
+          "users": 1,
+          "views": 1,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -103,7 +103,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 0
+          "count": 1
         },
         {
           "name": "検索エンジン",
@@ -119,37 +119,30 @@
         }
       ],
       "audience": {
-        "new": 0,
+        "new": 1,
         "returning": 3
       }
     },
     "30": {
-      "start": "2026-10-30",
-      "end": "2026-11-28",
-      "previousStart": "2026-09-30",
-      "previousEnd": "2026-10-29",
+      "start": "2026-10-31",
+      "end": "2026-11-29",
+      "previousStart": "2026-10-01",
+      "previousEnd": "2026-10-30",
       "current": {
-        "users": 9,
-        "sessions": 39,
-        "views": 84,
+        "users": 10,
+        "sessions": 40,
+        "views": 85,
         "searches": 17,
         "clicks": 4
       },
       "previous": {
         "users": 17,
-        "sessions": 42,
-        "views": 47,
+        "sessions": 41,
+        "views": 46,
         "searches": 21,
         "clicks": 10
       },
       "daily": [
-        {
-          "date": "2026-10-30",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-10-31",
           "users": 0,
@@ -352,6 +345,13 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-11-29",
+          "users": 1,
+          "views": 1,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -454,7 +454,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 9
+          "count": 10
         },
         {
           "name": "検索エンジン",
@@ -470,15 +470,15 @@
         }
       ],
       "audience": {
-        "new": 7,
+        "new": 8,
         "returning": 4
       }
     },
     "today": {
-      "start": "2026-11-29",
-      "end": "2026-11-29",
-      "previousStart": "2026-11-28",
-      "previousEnd": "2026-11-28",
+      "start": "2026-11-30",
+      "end": "2026-11-30",
+      "previousStart": "2026-11-29",
+      "previousEnd": "2026-11-29",
       "current": {
         "users": 0,
         "sessions": 0,
@@ -495,7 +495,7 @@
       },
       "daily": [
         {
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "users": 0,
           "views": 0,
           "searches": 0,
@@ -544,7 +544,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 22
+      "throughHour": 7
     }
   },
   "warnings": []
