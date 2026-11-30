@@ -1,5 +1,50 @@
 [
   {
+    "date": "2026-11-30",
+    "summary": "追加21件　更新9件",
+    "changes": {
+      "added": [
+        "note アルバム",
+        "note ZIP to HTML",
+        "SNAP KAITARO — Wizard v2",
+        "孫子廟算シミュレーター",
+        "TABIpro",
+        "note公開後チェック用スニペット",
+        "note文字サイズメーカー",
+        "エダガキ",
+        "1記事・1改善メモ",
+        "Android記事管理テンプレート",
+        "スクショ瞬速モザイク＆note見出しリサイズ工房",
+        "X・note 快適投稿エディタ",
+        "note記事Markdownコピーブックマークレット",
+        "X・Threads投稿文準備ブックマークレット",
+        "note 縦書きビューア",
+        "LETTERCUTOUT STUDIO",
+        "BlogDropper",
+        "YUIpro",
+        "MIRApro",
+        "CaptureApp",
+        "光と構図のレシピ帳"
+      ],
+      "updated": [
+        "おへんじ帖",
+        "ポン出しビルダー＋（Web版）",
+        "表子 2.1.0",
+        "レイニャ式「記事棚卸しツール」Ver.1.1",
+        "noteナレーター",
+        "更新未公開のnote下書きを探すブックマークレット",
+        "Last One Click",
+        "note log／おすすめページKIT",
+        "おはヨミ next"
+      ]
+    },
+    "details": [
+      "掲載元166URL、掲載作者105アカウントの新着1ページ目、11月27日以降の147記事の見出しを確認。新規候補は作者の案内・配布ページを確認し、未確認のものは保留。取り下げなし。",
+      "Last One ClickはChromeウェブストア版0.2.0を確認。ポン出しビルダー＋はWeb版の利用案内に差し替え、追加デッキの価格と区別。表子やnoteナレーターなどの案内も修正。",
+      "MEGUproは現行ダッシュボードへの対応が未確認のため保留。YUIpro・MIRAproは旧形式のCSV向けとして掲載。"
+    ]
+  },
+  {
     "date": "2026-11-27",
     "summary": "追加5件",
     "changes": {
