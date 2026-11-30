@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T22:39:36.886414+00:00",
+  "generatedAt": "2026-11-30T08:10:26.051156+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -377,16 +377,9 @@
             "category": "記事を探す・読む",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "ポン出しビルダー＋ v5",
-            "author": "KITAcore｜キタコレ＠ログプレイヤー",
-            "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
           }
         ],
-        "withheld": 0
+        "withheld": 1
       },
       "keywords": {
         "status": "ok",
@@ -480,9 +473,9 @@
       "previousStart": "2026-11-29",
       "previousEnd": "2026-11-29",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 1,
+        "views": 1,
         "searches": 0,
         "clicks": 0
       },
@@ -496,8 +489,8 @@
       "daily": [
         {
           "date": "2026-11-30",
-          "users": 0,
-          "views": 0,
+          "users": 1,
+          "views": 1,
           "searches": 0,
           "clicks": 0
         }
@@ -533,7 +526,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 0
+          "count": 1
         },
         {
           "name": "その他",
@@ -542,9 +535,9 @@
       ],
       "audience": {
         "new": 0,
-        "returning": 0
+        "returning": 1
       },
-      "throughHour": 7
+      "throughHour": 17
     }
   },
   "warnings": []
