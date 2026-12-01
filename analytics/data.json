@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T21:22:23.195564+00:00",
+  "generatedAt": "2026-12-01T15:59:45.671133+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-11-24",
-      "end": "2026-11-30",
-      "previousStart": "2026-11-17",
-      "previousEnd": "2026-11-23",
+      "start": "2026-11-25",
+      "end": "2026-12-01",
+      "previousStart": "2026-11-18",
+      "previousEnd": "2026-11-24",
       "current": {
-        "users": 4,
-        "sessions": 7,
-        "views": 12,
-        "searches": 2,
+        "users": 3,
+        "sessions": 5,
+        "views": 5,
+        "searches": 0,
         "clicks": 0
       },
       "previous": {
         "users": 3,
-        "sessions": 8,
-        "views": 34,
-        "searches": 2,
+        "sessions": 6,
+        "views": 15,
+        "searches": 4,
         "clicks": 0
       },
       "daily": [
-        {
-          "date": "2026-11-24",
-          "users": 2,
-          "views": 7,
-          "searches": 2,
-          "clicks": 0
-        },
         {
           "date": "2026-11-25",
           "users": 0,
@@ -71,6 +64,13 @@
           "views": 1,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-01",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -81,7 +81,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 2
+        "withheld": 0
       },
       "zeroSearches": {
         "status": "ok",
@@ -90,14 +90,7 @@
       },
       "filters": {
         "status": "ok",
-        "rows": [
-          {
-            "name": "交流・通知を管理する",
-            "kind": "カテゴリ",
-            "count": 1,
-            "previous": 0
-          }
-        ],
+        "rows": [],
         "withheld": 0
       },
       "sources": [
@@ -111,7 +104,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 5
+          "count": 3
         },
         {
           "name": "その他",
@@ -120,36 +113,29 @@
       ],
       "audience": {
         "new": 1,
-        "returning": 3
+        "returning": 2
       }
     },
     "30": {
-      "start": "2026-11-01",
-      "end": "2026-11-30",
-      "previousStart": "2026-10-02",
-      "previousEnd": "2026-10-31",
+      "start": "2026-11-02",
+      "end": "2026-12-01",
+      "previousStart": "2026-10-03",
+      "previousEnd": "2026-11-01",
       "current": {
         "users": 10,
-        "sessions": 41,
-        "views": 86,
+        "sessions": 40,
+        "views": 85,
         "searches": 17,
         "clicks": 4
       },
       "previous": {
-        "users": 17,
+        "users": 16,
         "sessions": 41,
         "views": 46,
         "searches": 21,
-        "clicks": 10
+        "clicks": 8
       },
       "daily": [
-        {
-          "date": "2026-11-01",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-02",
           "users": 1,
@@ -352,6 +338,13 @@
           "views": 1,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-01",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -421,7 +414,7 @@
             "name": "交流・通知を管理する",
             "kind": "カテゴリ",
             "count": 2,
-            "previous": 1
+            "previous": 0
           },
           {
             "name": "1～500円",
@@ -439,7 +432,7 @@
             "name": "無料",
             "kind": "料金",
             "count": 1,
-            "previous": 4
+            "previous": 3
           }
         ],
         "withheld": 0
@@ -455,7 +448,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 26
+          "count": 25
         },
         {
           "name": "その他",
@@ -468,76 +461,8 @@
       }
     },
     "today": {
-      "start": "2026-12-01",
-      "end": "2026-12-01",
-      "previousStart": "2026-11-30",
-      "previousEnd": "2026-11-30",
-      "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
-        "clicks": 0
-      },
-      "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
-        "clicks": 0
-      },
-      "daily": [
-        {
-          "date": "2026-12-01",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        }
-      ],
-      "tools": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "keywords": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "zeroSearches": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "filters": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "sources": [
-        {
-          "name": "note",
-          "count": 0
-        },
-        {
-          "name": "検索エンジン",
-          "count": 0
-        },
-        {
-          "name": "直接アクセス",
-          "count": 0
-        },
-        {
-          "name": "その他",
-          "count": 0
-        }
-      ],
-      "audience": {
-        "new": 0,
-        "returning": 0
-      },
-      "throughHour": 6
+      "status": "pending",
+      "reason": "今日の最初の1時間が終わると集計します"
     }
   },
   "warnings": []
