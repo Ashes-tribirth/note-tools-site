@@ -1,42 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T13:50:46.320954+00:00",
+  "generatedAt": "2026-12-03T18:07:57.457537+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-11-25",
-      "end": "2026-12-01",
-      "previousStart": "2026-11-18",
-      "previousEnd": "2026-11-24",
+      "start": "2026-11-27",
+      "end": "2026-12-03",
+      "previousStart": "2026-11-20",
+      "previousEnd": "2026-11-26",
       "current": {
         "users": 3,
-        "sessions": 5,
-        "views": 5,
-        "searches": 0,
+        "sessions": 7,
+        "views": 8,
+        "searches": 3,
         "clicks": 0
       },
       "previous": {
         "users": 3,
-        "sessions": 6,
-        "views": 15,
+        "sessions": 7,
+        "views": 16,
         "searches": 4,
         "clicks": 0
       },
       "daily": [
-        {
-          "date": "2026-11-25",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
-        {
-          "date": "2026-11-26",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-27",
           "users": 2,
@@ -71,6 +57,20 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-02",
+          "users": 1,
+          "views": 2,
+          "searches": 3,
+          "clicks": 0
+        },
+        {
+          "date": "2026-12-03",
+          "users": 1,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -81,12 +81,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 0
+        "withheld": 3
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 0
+        "withheld": 1
       },
       "filters": {
         "status": "ok",
@@ -104,11 +104,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 3
+          "count": 5
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 2
         }
       ],
       "audience": {
@@ -117,39 +117,25 @@
       }
     },
     "30": {
-      "start": "2026-11-02",
-      "end": "2026-12-01",
-      "previousStart": "2026-10-03",
-      "previousEnd": "2026-11-01",
+      "start": "2026-11-04",
+      "end": "2026-12-03",
+      "previousStart": "2026-10-05",
+      "previousEnd": "2026-11-03",
       "current": {
-        "users": 10,
-        "sessions": 40,
-        "views": 85,
+        "users": 9,
+        "sessions": 38,
+        "views": 77,
         "searches": 17,
-        "clicks": 4
+        "clicks": 1
       },
       "previous": {
-        "users": 16,
-        "sessions": 41,
-        "views": 46,
-        "searches": 21,
-        "clicks": 8
+        "users": 15,
+        "sessions": 42,
+        "views": 54,
+        "searches": 23,
+        "clicks": 6
       },
       "daily": [
-        {
-          "date": "2026-11-02",
-          "users": 1,
-          "views": 2,
-          "searches": 0,
-          "clicks": 0
-        },
-        {
-          "date": "2026-11-03",
-          "users": 3,
-          "views": 10,
-          "searches": 3,
-          "clicks": 3
-        },
         {
           "date": "2026-11-04",
           "users": 1,
@@ -345,6 +331,20 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-02",
+          "users": 1,
+          "views": 2,
+          "searches": 3,
+          "clicks": 0
+        },
+        {
+          "date": "2026-12-03",
+          "users": 1,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -356,23 +356,9 @@
             "category": "保存・管理する",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "noteReader",
-            "author": "ふな",
-            "category": "記事を探す・読む",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "おはヨミ next",
-            "author": "はしゃも｜感情構造エンジニア",
-            "category": "記事を探す・読む",
-            "count": 1,
-            "previous": 0
           }
         ],
-        "withheld": 1
+        "withheld": 0
       },
       "keywords": {
         "status": "ok",
@@ -405,7 +391,7 @@
             "previous": 0
           }
         ],
-        "withheld": 1
+        "withheld": 2
       },
       "filters": {
         "status": "ok",
@@ -413,14 +399,8 @@
           {
             "name": "交流・通知を管理する",
             "kind": "カテゴリ",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "1～500円",
-            "kind": "料金",
             "count": 1,
-            "previous": 0
+            "previous": 1
           },
           {
             "name": "保存・管理する",
@@ -432,7 +412,7 @@
             "name": "無料",
             "kind": "料金",
             "count": 1,
-            "previous": 3
+            "previous": 1
           }
         ],
         "withheld": 0
@@ -448,23 +428,23 @@
         },
         {
           "name": "直接アクセス",
-          "count": 25
+          "count": 23
         },
         {
           "name": "その他",
-          "count": 5
+          "count": 6
         }
       ],
       "audience": {
-        "new": 8,
+        "new": 7,
         "returning": 4
       }
     },
     "today": {
-      "start": "2026-12-02",
-      "end": "2026-12-02",
-      "previousStart": "2026-12-01",
-      "previousEnd": "2026-12-01",
+      "start": "2026-12-04",
+      "end": "2026-12-04",
+      "previousStart": "2026-12-03",
+      "previousEnd": "2026-12-03",
       "current": {
         "users": 0,
         "sessions": 0,
@@ -481,7 +461,7 @@
       },
       "daily": [
         {
-          "date": "2026-12-02",
+          "date": "2026-12-04",
           "users": 0,
           "views": 0,
           "searches": 0,
@@ -530,7 +510,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 22
+      "throughHour": 3
     }
   },
   "warnings": []
