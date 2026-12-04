@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:15:10.551013+00:00",
+  "generatedAt": "2026-12-04T20:45:07.009876+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-11-27",
-      "end": "2026-12-03",
-      "previousStart": "2026-11-20",
-      "previousEnd": "2026-11-26",
+      "start": "2026-11-28",
+      "end": "2026-12-04",
+      "previousStart": "2026-11-21",
+      "previousEnd": "2026-11-27",
       "current": {
         "users": 3,
-        "sessions": 7,
-        "views": 8,
+        "sessions": 6,
+        "views": 10,
         "searches": 3,
         "clicks": 0
       },
       "previous": {
         "users": 3,
-        "sessions": 7,
-        "views": 16,
-        "searches": 4,
+        "sessions": 5,
+        "views": 10,
+        "searches": 2,
         "clicks": 0
       },
       "daily": [
-        {
-          "date": "2026-11-27",
-          "users": 2,
-          "views": 2,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-28",
           "users": 0,
@@ -71,6 +64,13 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-04",
+          "users": 1,
+          "views": 4,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -108,7 +108,7 @@
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 0
         }
       ],
       "audience": {
@@ -117,14 +117,14 @@
       }
     },
     "30": {
-      "start": "2026-11-04",
-      "end": "2026-12-03",
-      "previousStart": "2026-10-05",
-      "previousEnd": "2026-11-03",
+      "start": "2026-11-05",
+      "end": "2026-12-04",
+      "previousStart": "2026-10-06",
+      "previousEnd": "2026-11-04",
       "current": {
         "users": 9,
         "sessions": 38,
-        "views": 77,
+        "views": 80,
         "searches": 17,
         "clicks": 1
       },
@@ -136,13 +136,6 @@
         "clicks": 6
       },
       "daily": [
-        {
-          "date": "2026-11-04",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-05",
           "users": 0,
@@ -345,6 +338,13 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-04",
+          "users": 1,
+          "views": 4,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -428,11 +428,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 23
+          "count": 24
         },
         {
           "name": "その他",
-          "count": 5
+          "count": 4
         }
       ],
       "audience": {
@@ -441,29 +441,29 @@
       }
     },
     "today": {
-      "start": "2026-12-04",
-      "end": "2026-12-04",
-      "previousStart": "2026-12-03",
-      "previousEnd": "2026-12-03",
+      "start": "2026-12-05",
+      "end": "2026-12-05",
+      "previousStart": "2026-12-04",
+      "previousEnd": "2026-12-04",
       "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 4,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
-        "users": 1,
-        "sessions": 1,
-        "views": 2,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-04",
-          "users": 1,
-          "views": 4,
+          "date": "2026-12-05",
+          "users": 0,
+          "views": 0,
           "searches": 0,
           "clicks": 0
         }
@@ -499,7 +499,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 1
+          "count": 0
         },
         {
           "name": "その他",
@@ -508,9 +508,9 @@
       ],
       "audience": {
         "new": 0,
-        "returning": 1
+        "returning": 0
       },
-      "throughHour": 19
+      "throughHour": 5
     }
   },
   "warnings": []
