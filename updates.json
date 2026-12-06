@@ -1,5 +1,23 @@
 [
   {
+    "date": "2026-12-06",
+    "summary": "追加4件　更新1件　削除1件",
+    "changes": {
+      "added": [
+        "KijitamaNoteEditor Free",
+        "NOTE DESK",
+        "note自動投稿プロンプトメーカー",
+        "note・ブログ用 アイキャッチ簡単ジェネレーター"
+      ],
+      "updated": [
+        "推し庭"
+      ],
+      "removed": [
+        "note運営サイドパネル"
+      ]
+    }
+  },
+  {
     "date": "2026-12-03",
     "summary": "追加4件　更新4件",
     "changes": {
