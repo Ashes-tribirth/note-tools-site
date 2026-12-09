@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-09",
+    "summary": "追加5件　更新1件",
+    "changes": {
+      "added": [
+        "note記事チェック",
+        "有料note、どこを直す？",
+        "おへんじ帖MCP",
+        "KijitamaNoteEditor Lite",
+        "Claude Code向けnote投稿プログラム・Skills"
+      ],
+      "updated": [
+        "スキ予報"
+      ],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-06",
     "summary": "追加4件　更新1件　削除1件",
     "changes": {
