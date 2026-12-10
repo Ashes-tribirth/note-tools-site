@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T11:13:01.940222+00:00",
+  "generatedAt": "2026-12-10T02:56:56.942375+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-02",
-      "end": "2026-12-08",
-      "previousStart": "2026-11-25",
-      "previousEnd": "2026-12-01",
+      "start": "2026-12-03",
+      "end": "2026-12-09",
+      "previousStart": "2026-11-26",
+      "previousEnd": "2026-12-02",
       "current": {
-        "users": 5,
-        "sessions": 63,
-        "views": 81,
-        "searches": 4,
-        "clicks": 2
+        "users": 9,
+        "sessions": 88,
+        "views": 112,
+        "searches": 1,
+        "clicks": 4
       },
       "previous": {
         "users": 3,
-        "sessions": 5,
-        "views": 5,
-        "searches": 0,
+        "sessions": 7,
+        "views": 7,
+        "searches": 3,
         "clicks": 0
       },
       "daily": [
-        {
-          "date": "2026-12-02",
-          "users": 1,
-          "views": 2,
-          "searches": 3,
-          "clicks": 0
-        },
         {
           "date": "2026-12-03",
           "users": 1,
@@ -71,6 +64,13 @@
           "views": 29,
           "searches": 1,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-09",
+          "users": 5,
+          "views": 33,
+          "searches": 0,
+          "clicks": 2
         }
       ],
       "tools": {
@@ -80,6 +80,20 @@
             "name": "NoteBubble",
             "author": "木田貴之",
             "category": "記事を書く・編集する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "NoteGrow",
+            "author": "ナツ｜「あったらいいな」を形にする人",
+            "category": "活動を分析・記録する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "note共同マガジン通知フィルター",
+            "author": "ひゅー｜挑戦と思考整理を楽しむ。note",
+            "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
           },
@@ -96,12 +110,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 4
+        "withheld": 1
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 2
+        "withheld": 1
       },
       "filters": {
         "status": "ok",
@@ -119,45 +133,38 @@
         },
         {
           "name": "直接アクセス",
-          "count": 62
+          "count": 87
         },
         {
           "name": "その他",
-          "count": 0
+          "count": 1
         }
       ],
       "audience": {
-        "new": 3,
+        "new": 7,
         "returning": 3
       }
     },
     "30": {
-      "start": "2026-11-09",
-      "end": "2026-12-08",
-      "previousStart": "2026-10-10",
-      "previousEnd": "2026-11-08",
+      "start": "2026-11-10",
+      "end": "2026-12-09",
+      "previousStart": "2026-10-11",
+      "previousEnd": "2026-11-09",
       "current": {
-        "users": 12,
-        "sessions": 96,
-        "views": 152,
+        "users": 15,
+        "sessions": 122,
+        "views": 184,
         "searches": 17,
-        "clicks": 3
+        "clicks": 5
       },
       "previous": {
-        "users": 14,
-        "sessions": 41,
-        "views": 52,
+        "users": 15,
+        "sessions": 42,
+        "views": 53,
         "searches": 24,
         "clicks": 6
       },
       "daily": [
-        {
-          "date": "2026-11-09",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-10",
           "users": 2,
@@ -360,6 +367,13 @@
           "views": 29,
           "searches": 1,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-09",
+          "users": 5,
+          "views": 33,
+          "searches": 0,
+          "clicks": 2
         }
       ],
       "tools": {
@@ -373,9 +387,23 @@
             "previous": 0
           },
           {
+            "name": "NoteGrow",
+            "author": "ナツ｜「あったらいいな」を形にする人",
+            "category": "活動を分析・記録する",
+            "count": 1,
+            "previous": 0
+          },
+          {
             "name": "note log／おすすめページKIT",
             "author": "KITAcore｜キタコレ＠ログプレイヤー",
             "category": "保存・管理する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "note共同マガジン通知フィルター",
+            "author": "ひゅー｜挑戦と思考整理を楽しむ。note",
+            "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
           },
@@ -457,42 +485,42 @@
         },
         {
           "name": "直接アクセス",
-          "count": 82
+          "count": 108
         },
         {
           "name": "その他",
-          "count": 3
+          "count": 4
         }
       ],
       "audience": {
-        "new": 10,
+        "new": 13,
         "returning": 5
       }
     },
     "today": {
-      "start": "2026-12-09",
-      "end": "2026-12-09",
-      "previousStart": "2026-12-08",
-      "previousEnd": "2026-12-08",
+      "start": "2026-12-10",
+      "end": "2026-12-10",
+      "previousStart": "2026-12-09",
+      "previousEnd": "2026-12-09",
       "current": {
-        "users": 1,
-        "sessions": 6,
-        "views": 10,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
         "users": 1,
-        "sessions": 8,
-        "views": 10,
+        "sessions": 1,
+        "views": 5,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-09",
-          "users": 1,
-          "views": 10,
+          "date": "2026-12-10",
+          "users": 0,
+          "views": 0,
           "searches": 0,
           "clicks": 0
         }
@@ -528,18 +556,18 @@
         },
         {
           "name": "直接アクセス",
-          "count": 6
+          "count": 0
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 0
         }
       ],
       "audience": {
         "new": 0,
-        "returning": 1
+        "returning": 0
       },
-      "throughHour": 20
+      "throughHour": 11
     }
   },
   "warnings": []
