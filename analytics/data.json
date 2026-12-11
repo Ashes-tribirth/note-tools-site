@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T19:36:39.503009+00:00",
+  "generatedAt": "2026-12-11T10:12:22.911819+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -10,8 +10,8 @@
       "previousEnd": "2026-12-03",
       "current": {
         "users": 10,
-        "sessions": 101,
-        "views": 124,
+        "sessions": 102,
+        "views": 126,
         "searches": 1,
         "clicks": 4
       },
@@ -68,7 +68,7 @@
         {
           "date": "2026-12-10",
           "users": 4,
-          "views": 14,
+          "views": 16,
           "searches": 0,
           "clicks": 0
         }
@@ -133,7 +133,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 100
+          "count": 101
         },
         {
           "name": "その他",
@@ -142,7 +142,7 @@
       ],
       "audience": {
         "new": 8,
-        "returning": 4
+        "returning": 5
       }
     },
     "30": {
@@ -152,8 +152,8 @@
       "previousEnd": "2026-11-10",
       "current": {
         "users": 16,
-        "sessions": 132,
-        "views": 192,
+        "sessions": 133,
+        "views": 194,
         "searches": 17,
         "clicks": 4
       },
@@ -371,7 +371,7 @@
         {
           "date": "2026-12-10",
           "users": 4,
-          "views": 14,
+          "views": 16,
           "searches": 0,
           "clicks": 0
         }
@@ -478,7 +478,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 122
+          "count": 123
         },
         {
           "name": "その他",
@@ -487,7 +487,7 @@
       ],
       "audience": {
         "new": 12,
-        "returning": 5
+        "returning": 6
       }
     },
     "today": {
@@ -496,24 +496,24 @@
       "previousStart": "2026-12-10",
       "previousEnd": "2026-12-10",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 2,
+        "views": 3,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 2,
+        "views": 2,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2026-12-11",
-          "users": 0,
-          "views": 0,
+          "users": 1,
+          "views": 3,
           "searches": 0,
           "clicks": 0
         }
@@ -549,7 +549,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 0
+          "count": 2
         },
         {
           "name": "その他",
@@ -558,9 +558,9 @@
       ],
       "audience": {
         "new": 0,
-        "returning": 0
+        "returning": 1
       },
-      "throughHour": 4
+      "throughHour": 19
     }
   },
   "warnings": []
