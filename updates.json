@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-12",
+    "summary": "追加4件",
+    "changes": {
+      "added": [
+        "ことば工房スタジオ",
+        "note_work（note制作フォルダ）",
+        "有料noteの無料部分チェッカー",
+        "note公開後7日間比較スニペット"
+      ],
+      "updated": [],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-09",
     "summary": "追加5件　更新1件",
     "changes": {
