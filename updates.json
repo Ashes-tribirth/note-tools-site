@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-15",
+    "summary": "追加4件",
+    "changes": {
+      "added": [
+        "noteインプレッション曜日別集計",
+        "ページ読み上げ for COEIROINK",
+        "ブログ・note用 アイキャッチ画像一発生成ツール",
+        "ArticleDB（記事管理台帳）"
+      ],
+      "updated": [],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-12",
     "summary": "追加4件",
     "changes": {
