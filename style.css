@@ -653,6 +653,7 @@ select:focus {
   color: #857D93;
   font-size: 0.8rem;
 }
+#resultSummaryCount .result-number { font-size: 1.05rem; }
 .results-actions {
   display: flex;
   align-items: center;
