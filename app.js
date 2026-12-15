@@ -396,7 +396,7 @@ function renderTools() {
 
   currentResultCount = filtered.length;
   const hasControls = !!(search || category || price || favoritesOnly || activeChangeFilter || elements.sort.value !== 'default');
-  elements.resultsCount.textContent = `${filtered.length} 件`;
+  elements.resultsCount.innerHTML = `<span class="result-number">${filtered.length}</span> 件`;
   elements.reset.hidden = !hasControls || filtered.length === 0;
   renderActiveFilters();
 
