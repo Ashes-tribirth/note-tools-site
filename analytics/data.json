@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-15T05:00:50.184422+00:00",
+  "generatedAt": "2026-12-16T03:41:54.467097+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-08",
-      "end": "2026-12-14",
-      "previousStart": "2026-12-01",
-      "previousEnd": "2026-12-07",
+      "start": "2026-12-09",
+      "end": "2026-12-15",
+      "previousStart": "2026-12-02",
+      "previousEnd": "2026-12-08",
       "current": {
         "users": 10,
-        "sessions": 73,
-        "views": 90,
-        "searches": 1,
-        "clicks": 2
+        "sessions": 55,
+        "views": 73,
+        "searches": 0,
+        "clicks": 3
       },
       "previous": {
-        "users": 4,
-        "sessions": 41,
-        "views": 52,
-        "searches": 3,
+        "users": 5,
+        "sessions": 63,
+        "views": 81,
+        "searches": 4,
         "clicks": 2
       },
       "daily": [
-        {
-          "date": "2026-12-08",
-          "users": 3,
-          "views": 29,
-          "searches": 1,
-          "clicks": 0
-        },
         {
           "date": "2026-12-09",
           "users": 5,
@@ -71,11 +64,25 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-15",
+          "users": 4,
+          "views": 12,
+          "searches": 0,
+          "clicks": 1
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
+          {
+            "name": "ArticleDB（記事管理台帳）",
+            "author": "大薮 俊一 🎈 70代現役コンサルタント",
+            "category": "保存・管理する",
+            "count": 1,
+            "previous": 0
+          },
           {
             "name": "NoteGrow",
             "author": "ナツ｜「あったらいいな」を形にする人",
@@ -96,12 +103,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 1
+        "withheld": 0
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 1
+        "withheld": 0
       },
       "filters": {
         "status": "ok",
@@ -119,11 +126,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 72
+          "count": 53
         },
         {
           "name": "その他",
-          "count": 0
+          "count": 1
         }
       ],
       "audience": {
@@ -132,16 +139,16 @@
       }
     },
     "30": {
-      "start": "2026-11-15",
-      "end": "2026-12-14",
-      "previousStart": "2026-10-16",
-      "previousEnd": "2026-11-14",
+      "start": "2026-11-16",
+      "end": "2026-12-15",
+      "previousStart": "2026-10-17",
+      "previousEnd": "2026-11-15",
       "current": {
-        "users": 15,
-        "sessions": 136,
-        "views": 201,
+        "users": 16,
+        "sessions": 140,
+        "views": 213,
         "searches": 17,
-        "clicks": 4
+        "clicks": 5
       },
       "previous": {
         "users": 14,
@@ -151,13 +158,6 @@
         "clicks": 6
       },
       "daily": [
-        {
-          "date": "2026-11-15",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-16",
           "users": 5,
@@ -360,11 +360,25 @@
           "views": 0,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-15",
+          "users": 4,
+          "views": 12,
+          "searches": 0,
+          "clicks": 1
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
+          {
+            "name": "ArticleDB（記事管理台帳）",
+            "author": "大薮 俊一 🎈 70代現役コンサルタント",
+            "category": "保存・管理する",
+            "count": 1,
+            "previous": 0
+          },
           {
             "name": "NoteBubble",
             "author": "木田貴之",
@@ -464,42 +478,42 @@
         },
         {
           "name": "直接アクセス",
-          "count": 128
+          "count": 131
         },
         {
           "name": "その他",
-          "count": 3
+          "count": 4
         }
       ],
       "audience": {
-        "new": 13,
+        "new": 14,
         "returning": 6
       }
     },
     "today": {
-      "start": "2026-12-15",
-      "end": "2026-12-15",
-      "previousStart": "2026-12-14",
-      "previousEnd": "2026-12-14",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "previousStart": "2026-12-15",
+      "previousEnd": "2026-12-15",
       "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 4,
-        "searches": 0,
-        "clicks": 0
-      },
-      "previous": {
         "users": 0,
         "sessions": 0,
         "views": 0,
         "searches": 0,
         "clicks": 0
       },
+      "previous": {
+        "users": 1,
+        "sessions": 1,
+        "views": 4,
+        "searches": 0,
+        "clicks": 0
+      },
       "daily": [
         {
-          "date": "2026-12-15",
-          "users": 1,
-          "views": 4,
+          "date": "2026-12-16",
+          "users": 0,
+          "views": 0,
           "searches": 0,
           "clicks": 0
         }
@@ -535,7 +549,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 1
+          "count": 0
         },
         {
           "name": "その他",
@@ -544,9 +558,9 @@
       ],
       "audience": {
         "new": 0,
-        "returning": 1
+        "returning": 0
       },
-      "throughHour": 14
+      "throughHour": 12
     }
   },
   "warnings": []
