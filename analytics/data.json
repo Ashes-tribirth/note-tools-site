@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T03:41:54.467097+00:00",
+  "generatedAt": "2026-12-16T15:20:54.892353+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-09",
-      "end": "2026-12-15",
-      "previousStart": "2026-12-02",
-      "previousEnd": "2026-12-08",
+      "start": "2026-12-10",
+      "end": "2026-12-16",
+      "previousStart": "2026-12-03",
+      "previousEnd": "2026-12-09",
       "current": {
-        "users": 10,
-        "sessions": 55,
-        "views": 73,
+        "users": 7,
+        "sessions": 28,
+        "views": 40,
         "searches": 0,
-        "clicks": 3
+        "clicks": 1
       },
       "previous": {
-        "users": 5,
-        "sessions": 63,
-        "views": 81,
-        "searches": 4,
-        "clicks": 2
+        "users": 9,
+        "sessions": 88,
+        "views": 112,
+        "searches": 1,
+        "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-12-09",
-          "users": 5,
-          "views": 33,
-          "searches": 0,
-          "clicks": 2
-        },
         {
           "date": "2026-12-10",
           "users": 4,
@@ -71,6 +64,13 @@
           "views": 12,
           "searches": 0,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-16",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -80,20 +80,6 @@
             "name": "ArticleDB（記事管理台帳）",
             "author": "大薮 俊一 🎈 70代現役コンサルタント",
             "category": "保存・管理する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "NoteGrow",
-            "author": "ナツ｜「あったらいいな」を形にする人",
-            "category": "活動を分析・記録する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note共同マガジン通知フィルター",
-            "author": "ひゅー｜挑戦と思考整理を楽しむ。note",
-            "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
           }
@@ -126,7 +112,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 53
+          "count": 26
         },
         {
           "name": "その他",
@@ -134,37 +120,30 @@
         }
       ],
       "audience": {
-        "new": 7,
-        "returning": 5
+        "new": 3,
+        "returning": 4
       }
     },
     "30": {
-      "start": "2026-11-16",
-      "end": "2026-12-15",
-      "previousStart": "2026-10-17",
-      "previousEnd": "2026-11-15",
+      "start": "2026-11-17",
+      "end": "2026-12-16",
+      "previousStart": "2026-10-18",
+      "previousEnd": "2026-11-16",
       "current": {
-        "users": 16,
-        "sessions": 140,
-        "views": 213,
-        "searches": 17,
+        "users": 14,
+        "sessions": 133,
+        "views": 200,
+        "searches": 8,
         "clicks": 5
       },
       "previous": {
-        "users": 14,
-        "sessions": 41,
-        "views": 51,
-        "searches": 24,
-        "clicks": 6
+        "users": 16,
+        "sessions": 46,
+        "views": 62,
+        "searches": 33,
+        "clicks": 5
       },
       "daily": [
-        {
-          "date": "2026-11-16",
-          "users": 5,
-          "views": 13,
-          "searches": 9,
-          "clicks": 0
-        },
         {
           "date": "2026-11-17",
           "users": 1,
@@ -367,6 +346,13 @@
           "views": 12,
           "searches": 0,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-16",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -412,36 +398,13 @@
       },
       "keywords": {
         "status": "ok",
-        "rows": [
-          {
-            "name": "コメント",
-            "count": 4,
-            "previous": 0
-          },
-          {
-            "name": "分析",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "無料",
-            "count": 1,
-            "previous": 0
-          }
-        ],
-        "withheld": 11
+        "rows": [],
+        "withheld": 8
       },
       "zeroSearches": {
         "status": "ok",
-        "rows": [
-          {
-            "name": "コメント",
-            "scope": "all",
-            "count": 1,
-            "previous": 0
-          }
-        ],
-        "withheld": 3
+        "rows": [],
+        "withheld": 2
       },
       "filters": {
         "status": "ok",
@@ -451,18 +414,6 @@
             "kind": "カテゴリ",
             "count": 1,
             "previous": 1
-          },
-          {
-            "name": "保存・管理する",
-            "kind": "カテゴリ",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "無料",
-            "kind": "料金",
-            "count": 1,
-            "previous": 0
           }
         ],
         "withheld": 0
@@ -470,7 +421,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 5
+          "count": 3
         },
         {
           "name": "検索エンジン",
@@ -478,89 +429,21 @@
         },
         {
           "name": "直接アクセス",
-          "count": 131
+          "count": 127
         },
         {
           "name": "その他",
-          "count": 4
+          "count": 3
         }
       ],
       "audience": {
-        "new": 14,
+        "new": 11,
         "returning": 6
       }
     },
     "today": {
-      "start": "2026-12-16",
-      "end": "2026-12-16",
-      "previousStart": "2026-12-15",
-      "previousEnd": "2026-12-15",
-      "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
-        "clicks": 0
-      },
-      "previous": {
-        "users": 1,
-        "sessions": 1,
-        "views": 4,
-        "searches": 0,
-        "clicks": 0
-      },
-      "daily": [
-        {
-          "date": "2026-12-16",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        }
-      ],
-      "tools": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "keywords": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "zeroSearches": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "filters": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "sources": [
-        {
-          "name": "note",
-          "count": 0
-        },
-        {
-          "name": "検索エンジン",
-          "count": 0
-        },
-        {
-          "name": "直接アクセス",
-          "count": 0
-        },
-        {
-          "name": "その他",
-          "count": 0
-        }
-      ],
-      "audience": {
-        "new": 0,
-        "returning": 0
-      },
-      "throughHour": 12
+      "status": "pending",
+      "reason": "今日の最初の1時間が終わると集計します"
     }
   },
   "warnings": []
