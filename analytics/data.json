@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T15:02:51.899703+00:00",
+  "generatedAt": "2026-12-17T20:32:48.178629+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -10,8 +10,8 @@
       "previousEnd": "2026-12-10",
       "current": {
         "users": 6,
-        "sessions": 14,
-        "views": 25,
+        "sessions": 15,
+        "views": 26,
         "searches": 0,
         "clicks": 1
       },
@@ -67,8 +67,8 @@
         },
         {
           "date": "2026-12-17",
-          "users": 1,
-          "views": 1,
+          "users": 2,
+          "views": 2,
           "searches": 0,
           "clicks": 0
         }
@@ -112,7 +112,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 12
+          "count": 13
         },
         {
           "name": "その他",
@@ -131,8 +131,8 @@
       "previousEnd": "2026-11-17",
       "current": {
         "users": 14,
-        "sessions": 130,
-        "views": 175,
+        "sessions": 131,
+        "views": 176,
         "searches": 8,
         "clicks": 5
       },
@@ -349,8 +349,8 @@
         },
         {
           "date": "2026-12-17",
-          "users": 1,
-          "views": 1,
+          "users": 2,
+          "views": 2,
           "searches": 0,
           "clicks": 0
         }
@@ -429,7 +429,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 124
+          "count": 125
         },
         {
           "name": "その他",
@@ -442,8 +442,76 @@
       }
     },
     "today": {
-      "status": "pending",
-      "reason": "今日の最初の1時間が終わると集計します"
+      "start": "2026-12-18",
+      "end": "2026-12-18",
+      "previousStart": "2026-12-17",
+      "previousEnd": "2026-12-17",
+      "current": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "previous": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "daily": [
+        {
+          "date": "2026-12-18",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
+        }
+      ],
+      "tools": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "keywords": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "zeroSearches": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "filters": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "sources": [
+        {
+          "name": "note",
+          "count": 0
+        },
+        {
+          "name": "検索エンジン",
+          "count": 0
+        },
+        {
+          "name": "直接アクセス",
+          "count": 0
+        },
+        {
+          "name": "その他",
+          "count": 0
+        }
+      ],
+      "audience": {
+        "new": 0,
+        "returning": 0
+      },
+      "throughHour": 5
     }
   },
   "warnings": []
