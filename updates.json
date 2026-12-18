@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-18",
+    "summary": "追加2件",
+    "changes": {
+      "added": [
+        "Followverse for note",
+        "NoteGrowth Studio v1.0"
+      ],
+      "updated": [],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-15",
     "summary": "追加4件",
     "changes": {
