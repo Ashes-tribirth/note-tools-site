@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T05:03:16.381932+00:00",
+  "generatedAt": "2026-12-19T14:06:04.009447+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -447,24 +447,24 @@
       "previousStart": "2026-12-18",
       "previousEnd": "2026-12-18",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 6,
+        "views": 17,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
-        "users": 1,
-        "sessions": 1,
-        "views": 6,
+        "users": 2,
+        "sessions": 3,
+        "views": 8,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2026-12-19",
-          "users": 0,
-          "views": 0,
+          "users": 1,
+          "views": 17,
           "searches": 0,
           "clicks": 0
         }
@@ -500,18 +500,18 @@
         },
         {
           "name": "直接アクセス",
-          "count": 0
+          "count": 6
         },
         {
           "name": "その他",
-          "count": 0
+          "count": 2
         }
       ],
       "audience": {
         "new": 0,
-        "returning": 0
+        "returning": 1
       },
-      "throughHour": 14
+      "throughHour": 23
     }
   },
   "warnings": []
