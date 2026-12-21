@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-21",
+    "summary": "追加4件",
+    "changes": {
+      "added": [
+        "文章修正チェックツール v0.1.1",
+        "有料note改善診断",
+        "note_check.py（有料note比較ツール）",
+        "noteフォロー片想い両想い"
+      ],
+      "updated": [],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-18",
     "summary": "追加2件",
     "changes": {
