@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T11:29:37.254642+00:00",
+  "generatedAt": "2026-12-22T19:15:42.539899+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-15",
-      "end": "2026-12-21",
-      "previousStart": "2026-12-08",
-      "previousEnd": "2026-12-14",
+      "start": "2026-12-16",
+      "end": "2026-12-22",
+      "previousStart": "2026-12-09",
+      "previousEnd": "2026-12-15",
       "current": {
-        "users": 5,
-        "sessions": 37,
-        "views": 81,
+        "users": 3,
+        "sessions": 38,
+        "views": 76,
         "searches": 0,
-        "clicks": 7
+        "clicks": 6
       },
       "previous": {
         "users": 10,
-        "sessions": 73,
-        "views": 90,
-        "searches": 1,
-        "clicks": 2
+        "sessions": 55,
+        "views": 73,
+        "searches": 0,
+        "clicks": 3
       },
       "daily": [
-        {
-          "date": "2026-12-15",
-          "users": 4,
-          "views": 12,
-          "searches": 0,
-          "clicks": 1
-        },
         {
           "date": "2026-12-16",
           "users": 0,
@@ -71,18 +64,18 @@
           "views": 15,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-22",
+          "users": 1,
+          "views": 7,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
-          {
-            "name": "ArticleDB（記事管理台帳）",
-            "author": "大薮 俊一 🎈 70代現役コンサルタント",
-            "category": "保存・管理する",
-            "count": 1,
-            "previous": 0
-          },
           {
             "name": "PostStudio",
             "author": "ウミノ｜AIとマーケティングの専門家",
@@ -154,27 +147,27 @@
         },
         {
           "name": "直接アクセス",
-          "count": 34
+          "count": 36
         },
         {
           "name": "その他",
-          "count": 3
+          "count": 1
         }
       ],
       "audience": {
-        "new": 2,
-        "returning": 4
+        "new": 1,
+        "returning": 3
       }
     },
     "30": {
-      "start": "2026-11-22",
-      "end": "2026-12-21",
-      "previousStart": "2026-10-23",
-      "previousEnd": "2026-11-21",
+      "start": "2026-11-23",
+      "end": "2026-12-22",
+      "previousStart": "2026-10-24",
+      "previousEnd": "2026-11-22",
       "current": {
         "users": 15,
-        "sessions": 158,
-        "views": 235,
+        "sessions": 163,
+        "views": 242,
         "searches": 6,
         "clicks": 11
       },
@@ -186,13 +179,6 @@
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-11-22",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-23",
           "users": 0,
@@ -395,6 +381,13 @@
           "views": 15,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-22",
+          "users": 1,
+          "views": 7,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -506,11 +499,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 151
+          "count": 156
         },
         {
           "name": "その他",
-          "count": 4
+          "count": 3
         }
       ],
       "audience": {
@@ -519,10 +512,10 @@
       }
     },
     "today": {
-      "start": "2026-12-22",
-      "end": "2026-12-22",
-      "previousStart": "2026-12-21",
-      "previousEnd": "2026-12-21",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "previousStart": "2026-12-22",
+      "previousEnd": "2026-12-22",
       "current": {
         "users": 0,
         "sessions": 0,
@@ -531,15 +524,15 @@
         "clicks": 0
       },
       "previous": {
-        "users": 2,
-        "sessions": 4,
-        "views": 7,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-22",
+          "date": "2026-12-23",
           "users": 0,
           "views": 0,
           "searches": 0,
@@ -588,7 +581,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 20
+      "throughHour": 4
     }
   },
   "warnings": []
