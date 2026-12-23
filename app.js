@@ -96,6 +96,7 @@ const elements = {
 
 const EMPTY_STATE = { query: '', categories: [], prices: [], favorites: false, change: null, sort: 'default' };
 let state = { ...EMPTY_STATE };
+let draftReset = false;
 let draft = null; // 条件を選んでいる間の、まだ決めていない条件
 let lastView = null; // ひとつ前の条件と、そのとき見ていた位置
 let beforeFavorites = null; // ♥だけを見る前の条件と位置
@@ -208,9 +209,10 @@ function rowToTool(row) {
 }
 
 function escapeHTML(value) {
-  const div = document.createElement('div');
-  div.textContent = value;
-  return div.innerHTML;
+  // Text nodes and quoted attributes must both be safe.
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
 }
 
 function formatShortDate(date) {
@@ -279,7 +281,7 @@ function renderUpdateSummary(update) {
     const isActive = state.change?.date === update.date && state.change?.type === type;
     const label = type === 'added' ? '追加' : '更新';
 
-    return `<button class="update-log-filter${isActive ? ' is-active' : ''}" type="button" data-update-date="${escapeHTML(update.date || '')}" data-change-type="${type}" aria-pressed="${isActive}" title="${formatShortDate(update.date || '')}に${label}された${targets.length}件だけ表示">${escapeHTML(part)}</button>`;
+    return `<button class="update-log-filter${isActive ? ' is-active' : ''}" type="button" data-update-date="${escapeHTML(update.date || '')}" data-change-type="${type}" aria-pressed="${isActive}" title="${escapeHTML(formatShortDate(update.date || ''))}に${label}された${targets.length}件だけ表示">${escapeHTML(part)}</button>`;
   }).join('');
 }
 
@@ -504,6 +506,7 @@ function show(scrollY) {
 
 // 新しい条件なら結果の先頭へ。ひとつ前の条件に戻したときは、見ていた位置へ。
 function setState(changes, { scroll = true, typing = false } = {}) {
+  if (!typing) flushSearch();
   const next = { ...state, ...changes };
   const changed = viewKey(next) !== viewKey(state);
   const back = scroll && lastView?.key === viewKey(next) ? lastView : null;
@@ -527,6 +530,7 @@ function onHistoryBack(event) {
   }
   const view = event.state?.view || EMPTY_STATE;
   if (viewKey(view) === viewKey(state)) return;
+  flushSearch();
   state = view;
   lastView = null;
   show(event.state?.scrollY || 0);
@@ -548,6 +552,7 @@ function removeCondition(id) {
 
 // ♥だけを見て、もう一度押すと、元の条件と位置に戻る。
 function toggleFavoriteView() {
+  trackCompassEvent('compass_filter', { filter_type: 'favorites', filter_value: state.favorites ? 'off' : 'on' });
   if (!state.favorites) {
     const previous = { state: { ...state }, scrollY: window.scrollY };
     setState({ ...EMPTY_STATE, favorites: true });
@@ -564,6 +569,7 @@ function toggleFavoriteView() {
 }
 
 function toggleFavorite(button) {
+  flushSearch();
   const key = decodeURIComponent(button.dataset.key);
   const favorites = getFavorites();
   const added = !favorites.has(key);
@@ -605,6 +611,8 @@ function renderPanel() {
 }
 
 function openPanel() {
+  flushSearch();
+  draftReset = false;
   draft = { ...state };
   elements.panelSearch.value = draft.query;
   elements.thumbnails.checked = showThumbnails;
@@ -633,10 +641,15 @@ function applyPanel() {
     return;
   }
 
+  if (draftReset) trackCompassEvent('compass_filter_reset');
   for (const [key, type] of [['categories', 'category'], ['prices', 'price']]) {
+    if (!draftReset) state[key].filter(value => !next[key].includes(value))
+      .forEach(() => trackCompassEvent('compass_filter_remove', { filter_type: type }));
     next[key].filter(value => !state[key].includes(value))
       .forEach(value => trackCompassEvent('compass_filter', { filter_type: type, filter_value: value }));
   }
+  if (!draftReset && changed.includes('query') && !next.query.trim()) trackCompassEvent('compass_filter_remove', { filter_type: 'search' });
+  if (!draftReset && changed.includes('change') && !next.change) trackCompassEvent('compass_filter_remove', { filter_type: 'update' });
   if (changed.includes('sort')) trackCompassEvent('compass_sort', { order: next.sort });
   setState(next);
   if (changed.includes('query')) trackSearch();
@@ -646,19 +659,30 @@ function trackCompassEvent(name, params = {}) {
   window.compassAnalytics?.event(name, params);
 }
 
-function trackSearch() {
-  const query = state.query.trim();
+let searchTimer = null;
+let pendingSearch = null;
+
+function trackSearch(conditions = state) {
+  const query = conditions.query.trim();
   if (!query) return;
   // Free text can contain contact details; never send obvious identifiers.
   const safeQuery = /[@＠]|https?:|www\.|\d{5,}/i.test(query) ? '[非収集]' : query.slice(0, 100);
-  const count = filterTools(state).length;
+  const count = filterTools(conditions).length;
   const params = {
     search_term: safeQuery,
     result_count: count,
-    search_scope: state.categories.length || state.prices.length || state.favorites || state.change ? 'filtered' : 'all'
+    search_scope: conditions.categories.length || conditions.prices.length || conditions.favorites || conditions.change ? 'filtered' : 'all'
   };
   trackCompassEvent('compass_search', params);
   if (count === 0) trackCompassEvent('compass_search_zero', params);
+}
+
+function flushSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = null;
+  const conditions = pendingSearch;
+  pendingSearch = null;
+  if (conditions) trackSearch(conditions);
 }
 
 // 日本語の変換中は動かさず、確定してから探す。
@@ -668,15 +692,16 @@ function onTextInput(input, handler) {
 }
 
 function attachListeners() {
-  let searchTimer;
   onTextInput(elements.search, query => {
     if (query === state.query) return;
     setState({ query }, { scroll: false, typing: true });
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(trackSearch, 700);
+    pendingSearch = { ...state };
+    searchTimer = setTimeout(flushSearch, 700);
   });
   elements.search.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    flushSearch();
     elements.search.blur();
     scrollToResults();
   });
@@ -686,6 +711,8 @@ function attachListeners() {
     if (!purpose) return;
     const selected = !(state.categories.length === 1 && state.categories[0] === purpose);
     trackCompassEvent('compass_purpose', { purpose, selected });
+    if (selected && !state.categories.includes(purpose)) trackCompassEvent('compass_filter', { filter_type: 'category', filter_value: purpose });
+    if (!selected || state.categories.some(value => value !== purpose)) trackCompassEvent('compass_filter_remove', { filter_type: 'category' });
     setState({ categories: selected ? [purpose] : [] }, { scroll: selected });
   });
 
@@ -714,8 +741,9 @@ function attachListeners() {
     if (history.state?.panel) history.back();
   });
   window.addEventListener('popstate', onHistoryBack);
-  window.addEventListener('pagehide', rememberScroll);
+  window.addEventListener('pagehide', () => { flushSearch(); rememberScroll(); });
   elements.panelReset.addEventListener('click', () => {
+    draftReset = true;
     draft = { ...EMPTY_STATE, favorites: draft.favorites };
     elements.panelSearch.value = '';
     renderPanel();
@@ -753,6 +781,7 @@ function attachListeners() {
     }
     const link = event.target.closest('.card-link');
     if (!link) return;
+    flushSearch();
     trackCompassEvent('tool_article_click', {
       tool_name: link.textContent.trim(),
       author: link.closest('.card').querySelector('.card-author').textContent.trim(),
