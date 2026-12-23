@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T00:26:29.135500+00:00",
+  "generatedAt": "2026-12-23T11:26:06.375260+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -10,7 +10,7 @@
       "previousEnd": "2026-12-15",
       "current": {
         "users": 3,
-        "sessions": 38,
+        "sessions": 37,
         "views": 76,
         "searches": 0,
         "clicks": 6
@@ -147,11 +147,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 36
+          "count": 35
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 0
         }
       ],
       "audience": {
@@ -166,7 +166,7 @@
       "previousEnd": "2026-11-22",
       "current": {
         "users": 15,
-        "sessions": 163,
+        "sessions": 162,
         "views": 242,
         "searches": 6,
         "clicks": 11
@@ -499,11 +499,11 @@
         },
         {
           "name": "直接アクセス",
-          "count": 156
+          "count": 155
         },
         {
           "name": "その他",
-          "count": 3
+          "count": 2
         }
       ],
       "audience": {
@@ -517,25 +517,25 @@
       "previousStart": "2026-12-22",
       "previousEnd": "2026-12-22",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
+        "users": 2,
+        "sessions": 4,
+        "views": 4,
+        "searches": 1,
         "clicks": 0
       },
       "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 2,
+        "views": 3,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2026-12-23",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
+          "users": 2,
+          "views": 4,
+          "searches": 1,
           "clicks": 0
         }
       ],
@@ -547,7 +547,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 0
+        "withheld": 1
       },
       "zeroSearches": {
         "status": "ok",
@@ -556,13 +556,26 @@
       },
       "filters": {
         "status": "ok",
-        "rows": [],
+        "rows": [
+          {
+            "name": "1～500円",
+            "kind": "料金",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "無料",
+            "kind": "料金",
+            "count": 1,
+            "previous": 0
+          }
+        ],
         "withheld": 0
       },
       "sources": [
         {
           "name": "note",
-          "count": 0
+          "count": 3
         },
         {
           "name": "検索エンジン",
@@ -570,7 +583,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 0
+          "count": 1
         },
         {
           "name": "その他",
@@ -578,10 +591,10 @@
         }
       ],
       "audience": {
-        "new": 0,
-        "returning": 0
+        "new": 2,
+        "returning": 1
       },
-      "throughHour": 9
+      "throughHour": 20
     }
   },
   "warnings": []
