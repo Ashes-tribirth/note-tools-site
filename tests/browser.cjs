@@ -31,46 +31,63 @@ const assert=require('node:assert/strict');
  }
  await page.setViewportSize({width:390,height:844});
  await page.evaluate(()=>{window.captured=[];window.compassAnalytics={event:(name,params)=>captured.push({name,params})};});
- assert(await page.locator('#advancedSearch').evaluate(el=>!el.open));
+ assert(await page.locator('#filterPanel').evaluate(el=>!el.open));
  assert(await page.locator('#recentUpdates').evaluate(el=>!el.open));
  const cardTop=await page.locator('.card').first().evaluate(el=>el.getBoundingClientRect().top);
  assert(cardTop<844,'First tool card should be visible on initial mobile screen: '+cardTop);
  await page.locator('#searchInput').fill('zzzzzz-no-match');await page.waitForTimeout(850);
  let tracked=await page.evaluate(()=>captured);assert(tracked.some(e=>e.name==='compass_search_zero'&&e.params.result_count===0&&e.params.search_scope==='all'));
  await page.locator('#searchInput').fill('private@example.com');await page.waitForTimeout(850);tracked=await page.evaluate(()=>captured);assert(tracked.some(e=>e.params.search_term==='[非収集]'));
- await page.locator('#emptyResetBtn').click();assert.equal(await page.locator('.card').count(),count);
- await page.locator('#advancedSearch summary').click();assert(await page.locator('#categoryFilter').isVisible());
- await page.locator('#categoryFilter').selectOption({index:1});await page.locator('#searchInput').fill('zzzz-no-match');await page.waitForTimeout(850);tracked=await page.evaluate(()=>captured);assert(tracked.some(e=>e.name==='compass_search_zero'&&e.params.search_scope==='filtered'));
- await page.locator('#emptyResetBtn').click();await page.locator('.favorite-btn').first().click();await page.locator('.toggle-favorite').click();assert.equal(await page.locator('.card').count(),1);await page.locator('#resetBtn').click();
- // UX: purpose shortcut starts clean, reveals results, and allows individual reset.
+ const showAll=page.locator('#toolsGrid [data-filter="all"]');
+ const purpose='画像・デザインを作る';
+ await showAll.click();assert.equal(await page.locator('.card').count(),count);
+ // Filter panel: choose conditions, then a search with no match is tracked as filtered.
+ await page.locator('#openPanel').click();assert(await page.locator('#panelPurpose').isVisible());
+ await page.locator(`#panelPurpose [data-value="${purpose}"]`).click();await page.locator('#panelApply').click();
+ await page.locator('#searchInput').fill('zzzz-no-match');await page.waitForTimeout(850);tracked=await page.evaluate(()=>captured);assert(tracked.some(e=>e.name==='compass_search_zero'&&e.params.search_scope==='filtered'));
+ await showAll.click();await page.locator('.favorite-btn').first().click();await page.locator('#favoriteView').click();assert.equal(await page.locator('.card').count(),1);
+ await page.locator('#favoriteView').click();assert.equal(await page.locator('.card').count(),count);
+ // UX: purpose shortcut keeps the other conditions, reveals results, and allows individual reset.
  await page.setViewportSize({width:390,height:844});
- await page.locator('#priceFilter').selectOption({index:1});
- await page.locator('#searchInput').fill('deliberate-no-match');
- await page.locator('[data-purpose="画像・デザインを作る"]').click();
- assert.equal(await page.locator('#searchInput').inputValue(),'');
- assert.equal(await page.locator('#priceFilter').inputValue(),'');
- assert.equal(await page.locator('#categoryFilter').inputValue(),'画像・デザインを作る');
- assert(await page.locator('#activeFilters [data-filter="category"]').isVisible());
- assert((await page.locator('.card').count())>0);
+ await page.locator('#openPanel').click();
+ await page.locator('#panelPrice [data-value="無料"]').click();
+ await page.locator('#panelPrice [data-value="条件付き無料"]').click();
+ const priceCount=async value=>Number(await page.locator(`#panelPrice [data-value="${value}"] .option-count`).innerText());
+ const both=await priceCount('無料')+await priceCount('条件付き無料');
+ assert.equal(parseInt(await page.locator('#panelApply').innerText(),10),both);
+ await page.locator('#panelApply').click();
+ assert.equal(await page.locator('.card').count(),both,'Two prices can be chosen together');
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await page.locator(`#purposeButtons [data-value="${purpose}"]`).click();
+ assert(await page.locator(`#filterChips [data-filter="category:${purpose}"]`).isVisible());
+ assert(await page.locator('#filterChips [data-filter="price:無料"]').count()===1,'Purpose shortcut keeps the price');
+ const narrowed=await page.locator('.card').count();assert(narrowed>0&&narrowed<both);
  await page.waitForTimeout(750); // Allow smooth scrolling to finish without CSP-unsafe waitForFunction.
  assert(await page.evaluate(() => window.scrollY > 0),'Purpose shortcut should scroll toward results');
- await page.locator('#activeFilters [data-filter="category"]').click();
- assert.equal(await page.locator('#categoryFilter').inputValue(),'');
+ // UX: conditions stay within reach in the middle of the list, and closing changes nothing.
+ await page.evaluate(()=>window.scrollTo({top:2000,behavior:'instant'}));await page.waitForTimeout(200);
+ assert(await page.locator('#openPanel').evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}),'Conditions should stay on screen');
+ await page.locator('#openPanel').click();await page.locator('#panelPrice [data-value="無料"]').click();await page.locator('#closePanel').click();
+ assert.equal(await page.locator('.card').count(),narrowed);
+ await page.locator(`#filterChips [data-filter="category:${purpose}"]`).click();
+ assert.equal(await page.locator('.card').count(),both);
+ await page.goBack();await page.waitForTimeout(200);assert.equal(await page.locator('.card').count(),narrowed,'Back returns to the previous conditions');
+ await page.locator('#clearChips').click();
  assert.equal(await page.locator('.card').count(),count);
  // UX: no matches offers direct recovery.
  await page.locator('#searchInput').fill('definitely-absent-test-phrase');
  assert.equal(await page.locator('.card').count(),0);
- assert(await page.locator('#emptyResetBtn').isVisible());
- await page.locator('#emptyResetBtn').click();
+ assert(await showAll.isVisible());
+ await showAll.click();
  assert.equal(await page.locator('.card').count(),count);
  // UX: explicit name sorting works even while the update-log filter is active.
  await page.locator('#recentUpdates summary').click();
  await page.locator('.update-log-filter').first().click();
  assert((await page.locator('.card').count())>1);
- await page.locator('#sortOrder').selectOption('name');
+ await page.locator('#openPanel').click();await page.locator('#panelSort [data-value="name"]').click();await page.locator('#panelApply').click();
  const names=await page.locator('.card-title').allTextContents();
  assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b,'ja')));
- await page.locator('#resetBtn').click();
+ await page.locator('#clearChips').click();
  assert.equal(await page.locator('.card').count(),count);
  assert.deepEqual(errors,[]);console.log(JSON.stringify({result:'passed',existingCards:count,widths:[320,390,768,1440],checks:['periods','charts','rankings','missing','stale','zero results','masked search','filters','favorites','no JS errors']}));
  await browser.close();

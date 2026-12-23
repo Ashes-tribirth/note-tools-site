@@ -15,7 +15,7 @@ const assert=require('node:assert/strict');
  await page.goto(origin+'/note-tools-site/');await page.waitForSelector('.card');
  const count=await page.locator('.card').count();assert(count>0);
  await page.locator('#searchInput').fill('zzzz-no-match');assert.equal(await page.locator('.card').count(),0);
- await page.locator('#resetBtn').click();assert.equal(await page.locator('.card').count(),count);
+ await page.locator('#toolsGrid [data-filter="all"]').click();assert.equal(await page.locator('.card').count(),count);
  assert(await page.locator('.card a').evaluateAll(links=>links.every(link=>new URL(link.href).hostname==='note.com')));
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify({live:'passed',existingCards:count}));await browser.close();

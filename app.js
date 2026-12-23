@@ -20,46 +20,88 @@ const PRICE_ORDER = [
   '価格不明'
 ];
 
-const PRICE_BADGES = {
+// 画面に出す名前。CSV の値は変えず、ボタン・札・カードで同じ呼び名にそろえる。
+const PURPOSES = [
+  ['記事を書く・編集する', '記事を書く'],
+  ['画像・デザインを作る', '画像を作る'],
+  ['活動を分析・記録する', '分析する'],
+  ['データを取得・出力する', 'データを取り出す'],
+  ['保存・管理する', '保存・管理'],
+  ['記事を探す・読む', '記事を読む'],
+  ['交流・通知を管理する', 'コメント・通知'],
+  ['表示・操作環境を変える', '画面を使いやすく']
+];
+const PURPOSE_LABELS = new Map(PURPOSES);
+
+const PRICES = {
   '無料': ['無料', 'free'],
   '条件付き無料': ['一部無料', 'conditional'],
-  '1～500円': ['～500円', 'low'],
-  '501～1,000円': ['～1,000円', 'low'],
-  '1,001～3,000円': ['～3,000円', 'mid'],
-  '3,001円以上': ['3,001円～', 'high'],
-  '月額・メンバーシップ': ['限定', 'membership'],
+  '1～500円': ['1～500円', 'paid'],
+  '501～1,000円': ['501～1,000円', 'paid'],
+  '1,001～3,000円': ['1,001～3,000円', 'paid'],
+  '3,001円以上': ['3,001円以上', 'paid'],
+  '月額・メンバーシップ': ['月額・メンバーシップ', 'membership'],
   '価格不明': ['価格不明', 'unknown']
 };
+
+const SORTS = [
+  ['default', '標準'],
+  ['updated', '情報更新が新しい順'],
+  ['name', 'ツール名順'],
+  ['author', '作者名順']
+];
+
+// 左の言葉で探したら、左と右の言葉を全部探す。
+const SYNONYMS = [
+  [['サムネ', 'サムネイル', '見出し画像', 'アイキャッチ', 'ヘッダー画像'], []],
+  [['アクセス解析', 'アクセス分析', 'アクセス数', '閲覧数', 'アナリティクス', 'PV'], ['アクセス', 'ビュー数']],
+  [['ネタ', 'ネタ出し', 'ネタ探し', 'アイデア'], ['切り口', '一次情報', 'テーマガチャ', '書くテーマ', '企画室', '記事の企画']],
+  [['イラスト', '挿絵'], ['画像生成']],
+  [['予約投稿', '投稿予約', '投稿予定', '予約'], []],
+  [['文章チェック', '校正', '推敲', '誤字'], []],
+  [['共同マガジン', '共同運営マガジン', '共マガ'], []],
+  [['メンバーシップ', 'メンシプ'], []],
+  [['漫画', 'マンガ', 'コミック', '4コマ'], []]
+];
 
 const FAVORITES_KEY = 'favoriteTools';
 const THUMBNAIL_KEY = 'thumbnailDisplay';
 
-const updateFilterStyles = document.createElement('link');
-updateFilterStyles.rel = 'stylesheet';
-updateFilterStyles.href = './update-filter.css';
-document.head.append(updateFilterStyles);
-
+const $ = id => document.getElementById(id);
 const elements = {
-  search: document.getElementById('searchInput'),
-  category: document.getElementById('categoryFilter'),
-  price: document.getElementById('priceFilter'),
-  sort: document.getElementById('sortOrder'),
-  purposes: document.querySelector('.purpose-buttons'),
-  thumbnails: document.getElementById('thumbnailDisplay'),
-  favoritesOnly: document.getElementById('favoriteFilter'),
-  reset: document.getElementById('resetBtn'),
-  grid: document.getElementById('toolsGrid'),
-  resultsOverview: document.getElementById('resultsOverview'),
-  resultsCount: document.getElementById('resultSummaryCount'),
-  activeFilters: document.getElementById('activeFilters'),
-  updatedAt: document.getElementById('pageUpdatedAt'),
-  updateLog: document.getElementById('updateLogList')
+  search: $('searchInput'),
+  purposes: $('purposeButtons'),
+  results: $('results'),
+  bar: $('resultBar'),
+  count: $('resultSummaryCount'),
+  filters: $('activeFilters'),
+  chips: $('filterChips'),
+  clearChips: $('clearChips'),
+  favoriteView: $('favoriteView'),
+  openPanel: $('openPanel'),
+  grid: $('toolsGrid'),
+  updatedAt: $('pageUpdatedAt'),
+  latestUpdate: $('latestUpdate'),
+  updateLog: $('updateLogList'),
+  panel: $('filterPanel'),
+  panelTitle: $('panelTitle'),
+  panelSearch: $('panelSearch'),
+  panelPurpose: $('panelPurpose'),
+  panelPrice: $('panelPrice'),
+  panelSort: $('panelSort'),
+  thumbnails: $('thumbnailDisplay'),
+  panelReset: $('panelReset'),
+  panelApply: $('panelApply')
 };
 
+const EMPTY_STATE = { query: '', categories: [], prices: [], favorites: false, change: null, sort: 'default' };
+let state = { ...EMPTY_STATE };
+let draft = null; // 条件を選んでいる間の、まだ決めていない条件
+let lastView = null; // ひとつ前の条件と、そのとき見ていた位置
+let beforeFavorites = null; // ♥だけを見る前の条件と位置
+let showThumbnails = true;
 let allTools = [];
 let updateLogEntries = [];
-let activeChangeFilter = null;
-let currentResultCount = 0;
 
 function normalizeCategory(tool) {
   return CATEGORY_ORDER.includes(tool.category) ? tool.category : '保存・管理する';
@@ -165,30 +207,6 @@ function rowToTool(row) {
   return Object.assign(tool, deriveStatus(tool.rawStatus));
 }
 
-function populateSelect(select, order, key) {
-  order.forEach(value => {
-    const count = allTools.filter(tool => tool[key] === value).length;
-    if (count) select.add(new Option(`${value} (${count})`, value));
-  });
-}
-
-function populateFilters() {
-  populateSelect(elements.category, CATEGORY_ORDER, 'category');
-  populateSelect(elements.price, PRICE_ORDER, 'priceCategory');
-}
-
-function updatePageDate() {
-  const latest = [
-    ...allTools.map(tool => tool.updatedAt),
-    ...updateLogEntries.map(entry => entry.date)
-  ]
-    .filter(Boolean)
-    .sort()
-    .at(-1) || '—';
-
-  elements.updatedAt.textContent = `最終更新 ${latest.replaceAll('-', '.')}`;
-}
-
 function escapeHTML(value) {
   const div = document.createElement('div');
   div.textContent = value;
@@ -207,6 +225,47 @@ function changeTypeFromSummaryPart(part) {
   return '';
 }
 
+// 全角と半角、大文字と小文字、ひらがなとカタカナの違いをならす。
+function normalizeText(value) {
+  return value.normalize('NFKC').toLowerCase()
+    .replace(/[ぁ-ゖ]/g, char => String.fromCharCode(char.charCodeAt(0) + 0x60));
+}
+
+const SYNONYM_GROUPS = SYNONYMS.map(([asks, more]) => ({
+  asks: asks.map(normalizeText),
+  words: [...asks, ...more].map(normalizeText)
+}));
+
+function searchTerms(query) {
+  return normalizeText(query).split(/\s+/).filter(Boolean)
+    .map(term => SYNONYM_GROUPS.find(group => group.asks.includes(term))?.words || [term]);
+}
+
+// 値段が1つに決まるものは、その金額を返す。
+function exactPrice(rawStatus) {
+  const match = rawStatus.match(/^有料（(?:単品|通常|確認時)?([\d,]+)円(?:）|・)/);
+  return match ? `${Number(match[1].replace(/,/g, '')).toLocaleString('ja-JP')}円` : '';
+}
+
+function prepareSearchText(tool) {
+  tool.searchText = normalizeText([
+    tool.name, tool.author, tool.description, tool.category, tool.rawStatus
+  ].join('\n'));
+  return tool;
+}
+
+function updatePageDate() {
+  const latest = [
+    ...allTools.map(tool => tool.updatedAt),
+    ...updateLogEntries.map(entry => entry.date)
+  ]
+    .filter(Boolean)
+    .sort()
+    .at(-1) || '—';
+
+  elements.updatedAt.textContent = `最終更新 ${latest.replaceAll('-', '.')}`;
+}
+
 function renderUpdateSummary(update) {
   const summary = update.summary || '';
   const parts = summary.split(/(追加\d+件|更新\d+件)/g).filter(Boolean);
@@ -217,7 +276,7 @@ function renderUpdateSummary(update) {
 
     if (!type || targets.length === 0) return escapeHTML(part);
 
-    const isActive = activeChangeFilter?.date === update.date && activeChangeFilter?.type === type;
+    const isActive = state.change?.date === update.date && state.change?.type === type;
     const label = type === 'added' ? '追加' : '更新';
 
     return `<button class="update-log-filter${isActive ? ' is-active' : ''}" type="button" data-update-date="${escapeHTML(update.date || '')}" data-change-type="${type}" aria-pressed="${isActive}" title="${formatShortDate(update.date || '')}に${label}された${targets.length}件だけ表示">${escapeHTML(part)}</button>`;
@@ -239,13 +298,12 @@ function renderUpdateLog(updates) {
 }
 
 async function loadUpdateLog() {
-  if (!elements.updateLog) return;
-
   try {
     const response = await fetch('./updates.json?v=20261221-roll');
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     updateLogEntries = await response.json();
     renderUpdateLog(updateLogEntries);
+    elements.latestUpdate.textContent = updateLogEntries[0]?.summary || '';
     updatePageDate();
   } catch (error) {
     console.error(error);
@@ -281,286 +339,430 @@ function getFavorites() {
   }
 }
 
-function toggleFavorite(key) {
+const savedTools = () => {
   const favorites = getFavorites();
-  favorites.has(key) ? favorites.delete(key) : favorites.add(key);
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
-  renderTools();
+  return allTools.filter(tool => favorites.has(toolKey(tool)));
+};
+
+function filterTools(conditions) {
+  const terms = searchTerms(conditions.query);
+  const favorites = conditions.favorites ? getFavorites() : null;
+  const changed = conditions.change ? new Set(conditions.change.names) : null;
+
+  return allTools.filter(tool =>
+    terms.every(words => words.some(word => tool.searchText.includes(word))) &&
+    (!conditions.categories.length || conditions.categories.includes(tool.category)) &&
+    (!conditions.prices.length || conditions.prices.includes(tool.priceCategory)) &&
+    (!favorites || favorites.has(toolKey(tool))) &&
+    (!changed || changed.has(tool.name))
+  );
 }
 
-function createCard(tool, showThumbnails, favorites) {
-  const [badgeText, badgeClass] = PRICE_BADGES[tool.priceCategory];
+function sortTools(tools, conditions) {
+  const byName = (a, b) => a.name.localeCompare(b.name, 'ja');
+  if (conditions.sort === 'updated') return tools.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || byName(a, b));
+  if (conditions.sort === 'name') return tools.sort(byName);
+  if (conditions.sort === 'author') return tools.sort((a, b) => a.author.localeCompare(b.author, 'ja') || byName(a, b));
+  if (conditions.change) {
+    const order = new Map(conditions.change.names.map((name, index) => [name, index]));
+    return tools.sort((a, b) => order.get(a.name) - order.get(b.name));
+  }
+  return tools;
+}
+
+// 同じ種類の条件は足し合わせ、違う種類の条件は重ねる。札は1つずつ外せる。
+function activeConditions(conditions) {
+  const list = [];
+  if (conditions.favorites) list.push({ id: 'favorites', type: 'favorites', label: '♥だけ', without: { favorites: false } });
+  if (conditions.change) {
+    const kind = conditions.change.type === 'added' ? '追加' : '更新';
+    list.push({ id: 'update', type: 'update', label: `${formatShortDate(conditions.change.date)}の${kind}`, without: { change: null } });
+  }
+  if (conditions.query.trim()) list.push({ id: 'search', type: 'search', label: conditions.query.trim(), without: { query: '' } });
+  conditions.categories.forEach(value => list.push({
+    id: `category:${value}`, type: 'category', label: PURPOSE_LABELS.get(value),
+    without: { categories: conditions.categories.filter(item => item !== value) }
+  }));
+  conditions.prices.forEach(value => list.push({
+    id: `price:${value}`, type: 'price', label: PRICES[value][0],
+    without: { prices: conditions.prices.filter(item => item !== value) }
+  }));
+  if (conditions.sort !== 'default') list.push({ id: 'sort', type: 'sort', label: new Map(SORTS).get(conditions.sort), without: { sort: 'default' } });
+  return list;
+}
+
+function createCard(tool, favorites) {
+  const [priceText, priceClass] = PRICES[tool.priceCategory];
   const key = toolKey(tool);
   const isFavorite = favorites.has(key);
   const noteUrl = safeNoteUrl(tool.link);
   const thumbnailUrl = safeThumbnailUrl(tool.thumbnail);
-  const safeUrl = escapeHTML(noteUrl);
+  const name = escapeHTML(tool.name);
 
   const thumbnail = showThumbnails && thumbnailUrl
-    ? noteUrl
-      ? `<a class="card-thumbnail-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer"><img class="card-thumbnail" src="${escapeHTML(thumbnailUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>`
-      : `<img class="card-thumbnail" src="${escapeHTML(thumbnailUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+    ? `<img class="card-thumbnail" src="${escapeHTML(thumbnailUrl)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : '';
-
   const title = noteUrl
-    ? `<a class="card-title-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer"><span class="card-title">${escapeHTML(tool.name)}</span></a>`
-    : `<div class="card-title-link"><span class="card-title">${escapeHTML(tool.name)}</span></div>`;
-
-  const bodyStart = noteUrl
-    ? `<a class="card-body-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">`
-    : '<div class="card-body-link">';
-  const bodyEnd = noteUrl ? '</a>' : '</div>';
-
-  const availability = tool.availability !== '公開中'
-    ? `<span class="availability-badge">${escapeHTML(tool.availability)}</span>`
+    ? `<a class="card-link" href="${escapeHTML(noteUrl)}" target="_blank" rel="noopener noreferrer">${name}</a>`
+    : name;
+  const price = exactPrice(tool.rawStatus) || priceText;
+  const stopped = ['休止中', '公開終了'].includes(tool.availability);
+  const badges = [
+    stopped ? '' : `<span class="badge badge-${priceClass}">${escapeHTML(price)}</span>`,
+    tool.availability !== '公開中' ? `<span class="availability-badge${stopped ? ' is-stopped' : ''}">${escapeHTML(tool.availability)}</span>` : ''
+  ].join('');
+  const said = [price, '公開中', `有料（${price}）`, `有料（${price.replace(',', '')}）`];
+  const detail = tool.rawStatus && !said.includes(tool.rawStatus)
+    ? `<p class="card-status-detail">${escapeHTML(tool.rawStatus)}</p>`
     : '';
 
-  const statusDetail = tool.rawStatus && tool.rawStatus !== badgeText
-    ? `<div class="card-status-detail">${escapeHTML(tool.rawStatus)}</div>`
-    : '';
-
-  return `<article class="card">${thumbnail}<div class="card-inner"><div class="card-top"><div class="card-title-wrap"><button class="favorite-btn${isFavorite ? ' is-favorite' : ''}" type="button" data-key="${escapeHTML(encodeURIComponent(key))}" aria-label="${isFavorite ? 'お気に入りから削除' : 'お気に入りに追加'}" aria-pressed="${isFavorite}">${isFavorite ? '♥' : '♡'}</button>${title}</div><div class="badge-stack"><span class="badge badge-${badgeClass}">${escapeHTML(badgeText)}</span>${availability}</div></div>${bodyStart}<div class="card-author">${escapeHTML(tool.author)}</div><div class="card-desc">${escapeHTML(tool.description)}</div>${statusDetail}<div class="card-category">${escapeHTML(tool.category)}</div>${bodyEnd}</div></article>`;
+  return `<article class="card${stopped ? ' is-stopped' : ''}">${thumbnail}<div class="card-inner"><div class="card-top"><h3 class="card-title">${title}</h3><button class="favorite-btn${isFavorite ? ' is-favorite' : ''}" type="button" data-key="${escapeHTML(encodeURIComponent(key))}" aria-label="${name}をお気に入りに入れる" aria-pressed="${isFavorite}">${isFavorite ? '♥' : '♡'}</button></div><p class="card-author">${escapeHTML(tool.author)}</p><p class="card-desc">${escapeHTML(tool.description)}</p><p class="card-meta">${badges}<span class="card-category">${escapeHTML(PURPOSE_LABELS.get(tool.category))}</span></p>${detail}</div></article>`;
 }
 
-function syncPurposeButtons() {
-  elements.purposes?.querySelectorAll('[data-purpose]').forEach(button => {
-    const active = elements.category.value === button.dataset.purpose;
-    button.setAttribute('aria-pressed', String(active));
-    button.classList.toggle('is-active', active);
-  });
+function optionButton(value, label, count, selected) {
+  const amount = count === null ? '' : `<span class="option-count">${count}</span>`;
+  const disabled = count === 0 && !selected ? ' disabled' : '';
+  return `<button type="button" data-value="${escapeHTML(value)}" aria-pressed="${selected}"${disabled}>${escapeHTML(label)}${amount}</button>`;
 }
 
-function renderActiveFilters() {
-  const filters = [];
-  const query = elements.search.value.trim();
-  if (query) filters.push({ id: 'search', label: `キーワード: ${query}` });
-  if (elements.category.value) filters.push({ id: 'category', label: elements.category.value });
-  if (elements.price.value) filters.push({ id: 'price', label: elements.price.value });
-  if (elements.favoritesOnly.checked) filters.push({ id: 'favorites', label: 'お気に入りのみ' });
-  if (activeChangeFilter) {
-    const kind = activeChangeFilter.type === 'added' ? '追加' : '更新';
-    filters.push({ id: 'update', label: `${formatShortDate(activeChangeFilter.date)}の${kind}` });
-  }
-  elements.activeFilters.replaceChildren();
-  filters.forEach(filter => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'filter-chip';
-    button.dataset.filter = filter.id;
-    button.textContent = `${filter.label} ×`;
-    button.setAttribute('aria-label', `${filter.label}の条件を解除`);
-    elements.activeFilters.append(button);
-  });
-  elements.activeFilters.hidden = filters.length === 0;
+// ボタンの数字は、ほかの条件を残したまま、それを選んだときの件数。
+function renderPurposes(container, conditions) {
+  const pool = filterTools({ ...conditions, categories: [] });
+  setButtons(container, PURPOSES.map(([value, label]) =>
+    optionButton(value, label, pool.filter(tool => tool.category === value).length, conditions.categories.includes(value))));
 }
 
-function scrollToResults() {
-  requestAnimationFrame(() => {
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    elements.resultsOverview.scrollIntoView({ behavior, block: 'start' });
-  });
+// 描き直しても、キーボードの位置を保つ。
+function setButtons(container, buttons) {
+  const focused = container.contains(document.activeElement) ? document.activeElement.dataset.value : null;
+  container.innerHTML = buttons.join('');
+  if (focused !== null) [...container.children].find(button => button.dataset.value === focused)?.focus({ preventScroll: true });
+}
+
+function renderFavoriteView() {
+  const count = savedTools().length;
+  elements.favoriteView.hidden = count === 0 && !state.favorites;
+  elements.favoriteView.textContent = `♥ ${count}${state.favorites ? ' ×' : ''}`;
+  elements.favoriteView.setAttribute('aria-pressed', String(state.favorites));
+  elements.favoriteView.setAttribute('aria-label', state.favorites ? 'お気に入りだけの表示をやめる' : `お気に入り${count}件だけを見る`);
+}
+
+function renderChips() {
+  const all = activeConditions(state);
+  const active = all.filter(condition => condition.id !== 'favorites'); // ♥は、ボタンのほうに出す
+  elements.chips.innerHTML = active.map(({ id, label }) =>
+    `<button type="button" class="filter-chip" data-filter="${escapeHTML(id)}" aria-label="${escapeHTML(label)}の条件を外す"><span>${escapeHTML(label)}</span> ×</button>`
+  ).join('');
+  elements.filters.hidden = active.length === 0;
+  elements.clearChips.hidden = active.length < 2;
+  elements.openPanel.classList.toggle('is-active', all.length > 0);
+}
+
+function renderEmpty() {
+  const exits = activeConditions(state).filter(condition => condition.type !== 'sort')
+    .map(condition => ({ ...condition, count: filterTools({ ...state, ...condition.without }).length }))
+    .filter(condition => condition.count > 0);
+  const buttons = exits.map(({ id, label, count }) =>
+    `<button type="button" data-filter="${escapeHTML(id)}">「${escapeHTML(label)}」を外す<span class="option-count">${count}件</span></button>`).join('');
+  return `<div class="empty-state" role="status"><p>条件に合うツールが見つかりませんでした。</p>${state.query.trim() ? '<p>「サムネ」「予約」のような短い言葉で探してみてください。</p>' : ''}<div class="empty-actions">${buttons}<button type="button" data-filter="all">すべてのツールを見る</button></div></div>`;
 }
 
 function renderTools() {
-  syncPurposeButtons();
-  const search = elements.search.value.toLowerCase();
-  const category = elements.category.value;
-  const price = elements.price.value;
-  const showThumbnails = elements.thumbnails.checked;
-  const favoritesOnly = elements.favoritesOnly.checked;
+  const tools = sortTools(filterTools(state), state);
   const favorites = getFavorites();
-  const changeTargets = activeChangeFilter ? new Set(activeChangeFilter.names) : null;
 
-  const filtered = allTools.filter(tool =>
-    [tool.name, tool.author, tool.description, tool.category, tool.rawStatus]
-      .some(value => value.toLowerCase().includes(search)) &&
-    (!category || tool.category === category) &&
-    (!price || tool.priceCategory === price) &&
-    (!favoritesOnly || favorites.has(toolKey(tool))) &&
-    (!changeTargets || changeTargets.has(tool.name))
-  );
-
-  if (activeChangeFilter) {
-    const order = new Map(activeChangeFilter.names.map((name, index) => [name, index]));
-    filtered.sort((a, b) => (order.get(a.name) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.name) ?? Number.MAX_SAFE_INTEGER));
-  }
-
-  // An explicit sort choice takes precedence over the update-log's default order.
-  if (elements.sort.value === 'updated') {
-    filtered.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.name.localeCompare(b.name, 'ja'));
-  } else if (elements.sort.value === 'name') {
-    filtered.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
-  } else if (elements.sort.value === 'author') {
-    filtered.sort((a, b) => a.author.localeCompare(b.author, 'ja') || a.name.localeCompare(b.name, 'ja'));
-  }
-
-  currentResultCount = filtered.length;
-  const hasControls = !!(search || category || price || favoritesOnly || activeChangeFilter || elements.sort.value !== 'default');
-  elements.resultsCount.innerHTML = `<span class="result-number">${filtered.length}</span> 件`;
-  elements.reset.hidden = !hasControls || filtered.length === 0;
-  renderActiveFilters();
-
-  elements.grid.innerHTML = filtered.length
-    ? filtered.map(tool => createCard(tool, showThumbnails, favorites)).join('')
-    : '<div class="empty-state" role="status"><p>条件に合うツールが見つかりませんでした。</p><p>検索語を短くするか、条件を解除してみてください。</p><button id="emptyResetBtn" type="button">条件をクリアしてすべて表示</button></div>';
+  elements.count.innerHTML = `<span class="result-number">${tools.length}</span>件`;
+  renderPurposes(elements.purposes, state);
+  renderFavoriteView();
+  renderChips();
+  elements.grid.innerHTML = tools.length
+    ? tools.map(tool => createCard(tool, favorites)).join('')
+    : renderEmpty();
+  return tools.length;
 }
 
-function resetFilters() {
-  elements.search.value = '';
-  elements.category.value = '';
-  elements.price.value = '';
-  elements.favoritesOnly.checked = false;
-  elements.sort.value = 'default';
-  activeChangeFilter = null;
+function scrollToResults() {
+  const distance = Math.abs(elements.results.getBoundingClientRect().top);
+  const calm = distance > window.innerHeight * 1.5 || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  elements.results.scrollIntoView({ behavior: calm ? 'instant' : 'smooth', block: 'start' });
+}
+
+const viewKey = conditions => JSON.stringify(conditions);
+
+// 「戻る」で1つ前の条件へ。条件は URL に出さず、ブラウザの履歴の中だけに持つ。
+function rememberScroll() {
+  history.replaceState({ ...history.state, view: state, scrollY: window.scrollY }, '');
+}
+
+function show(scrollY) {
+  if (!state.favorites) beforeFavorites = null;
+  if (elements.search.value !== state.query) elements.search.value = state.query;
   renderUpdateLog(updateLogEntries);
   renderTools();
+  if (scrollY !== undefined) window.scrollTo({ top: scrollY, behavior: 'instant' });
+}
+
+// 新しい条件なら結果の先頭へ。ひとつ前の条件に戻したときは、見ていた位置へ。
+function setState(changes, { scroll = true, typing = false } = {}) {
+  const next = { ...state, ...changes };
+  const changed = viewKey(next) !== viewKey(state);
+  const back = scroll && lastView?.key === viewKey(next) ? lastView : null;
+  const inPanel = history.state?.panel;
+  if (changed && !inPanel && !(typing && history.state?.typing)) {
+    rememberScroll();
+    history.pushState({ view: next, typing }, '');
+  } else if (changed || inPanel) {
+    history.replaceState({ view: next, typing }, '');
+  }
+  if (changed && scroll) lastView = { key: viewKey(state), scrollY: window.scrollY };
+  state = next;
+  show(back?.scrollY);
+  if (scroll && !back) scrollToResults();
+}
+
+function onHistoryBack(event) {
+  if (elements.panel.open) {
+    elements.panel.close();
+    return;
+  }
+  const view = event.state?.view || EMPTY_STATE;
+  if (viewKey(view) === viewKey(state)) return;
+  state = view;
+  lastView = null;
+  show(event.state?.scrollY || 0);
+}
+
+function removeCondition(id) {
+  if (id === 'all') {
+    trackCompassEvent('compass_filter_reset');
+    setState(EMPTY_STATE);
+    return;
+  }
+  trackCompassEvent('compass_filter_remove', { filter_type: id.split(':')[0] });
+  if (id === 'favorites') {
+    toggleFavoriteView();
+    return;
+  }
+  setState(activeConditions(state).find(condition => condition.id === id)?.without || {});
+}
+
+// ♥だけを見て、もう一度押すと、元の条件と位置に戻る。
+function toggleFavoriteView() {
+  if (!state.favorites) {
+    const previous = { state: { ...state }, scrollY: window.scrollY };
+    setState({ ...EMPTY_STATE, favorites: true });
+    beforeFavorites = previous;
+    return;
+  }
+  const previous = beforeFavorites;
+  if (!previous) {
+    setState({ favorites: false });
+    return;
+  }
+  setState(previous.state, { scroll: false });
+  window.scrollTo({ top: previous.scrollY, behavior: 'instant' });
+}
+
+function toggleFavorite(button) {
+  const key = decodeURIComponent(button.dataset.key);
+  const favorites = getFavorites();
+  const added = !favorites.has(key);
+  added ? favorites.add(key) : favorites.delete(key);
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites]));
+  trackCompassEvent('compass_favorite', { tool_key: key });
+
+  if (state.favorites) {
+    renderTools();
+    return;
+  }
+  button.textContent = added ? '♥' : '♡';
+  button.classList.toggle('is-favorite', added);
+  button.setAttribute('aria-pressed', String(added));
+  renderFavoriteView();
 }
 
 function toggleUpdateFilter(date, type) {
-  const update = updateLogEntries.find(entry => entry.date === date);
-  const names = Array.isArray(update?.changes?.[type]) ? update.changes[type] : [];
-  if (names.length === 0) return;
-
-  const sameFilter = activeChangeFilter?.date === date && activeChangeFilter?.type === type;
-  activeChangeFilter = sameFilter ? null : { date, type, names };
-  renderUpdateLog(updateLogEntries);
-  renderTools();
+  const names = updateLogEntries.find(entry => entry.date === date)?.changes?.[type];
+  if (!Array.isArray(names) || names.length === 0) return;
+  const same = state.change?.date === date && state.change?.type === type;
+  setState({ change: same ? null : { date, type, names } }, { scroll: !same });
 }
 
-function removeBrokenThumbnail(event) {
-  const image = event.target;
-  if (!(image instanceof HTMLImageElement) || !image.classList.contains('card-thumbnail')) return;
-  const link = image.closest('.card-thumbnail-link');
-  (link || image).remove();
+// ---- 条件を変える ----
+
+function renderPanel() {
+  renderPurposes(elements.panelPurpose, draft);
+  const pool = filterTools({ ...draft, prices: [] });
+  setButtons(elements.panelPrice, PRICE_ORDER.map(value =>
+    optionButton(value, PRICES[value][0], pool.filter(tool => tool.priceCategory === value).length, draft.prices.includes(value))));
+  setButtons(elements.panelSort, SORTS.map(([value, label]) => optionButton(value, label, null, draft.sort === value)));
+
+  const count = filterTools(draft).length;
+  elements.panelTitle.textContent = draft.favorites ? '♥の中から選ぶ' : '条件を選ぶ';
+  elements.panelApply.textContent = count ? `${count}件を見る` : '0件です。条件を減らしてみてください';
+  elements.panelApply.disabled = count === 0;
+  elements.panelReset.disabled = activeConditions({ ...draft, favorites: false }).length === 0;
+}
+
+function openPanel() {
+  draft = { ...state };
+  elements.panelSearch.value = draft.query;
+  elements.thumbnails.checked = showThumbnails;
+  renderPanel();
+  rememberScroll();
+  history.pushState({ view: state, panel: true }, '');
+  elements.panel.showModal();
+  elements.panel.querySelector('.panel-body').scrollTop = 0;
+}
+
+function applyPanel() {
+  if (!draft) return;
+  const next = { ...draft, query: elements.panelSearch.value };
+  const changed = Object.keys(next).filter(key => viewKey(next[key]) !== viewKey(state[key]));
+  const thumbnailsChanged = elements.thumbnails.checked !== showThumbnails;
+  elements.panel.close();
+  if (thumbnailsChanged) {
+    showThumbnails = elements.thumbnails.checked;
+    localStorage.setItem(THUMBNAIL_KEY, showThumbnails ? 'show' : 'hide');
+  }
+  if (!changed.length) {
+    if (thumbnailsChanged) {
+      renderTools();
+      scrollToResults();
+    }
+    return;
+  }
+
+  for (const [key, type] of [['categories', 'category'], ['prices', 'price']]) {
+    next[key].filter(value => !state[key].includes(value))
+      .forEach(value => trackCompassEvent('compass_filter', { filter_type: type, filter_value: value }));
+  }
+  if (changed.includes('sort')) trackCompassEvent('compass_sort', { order: next.sort });
+  setState(next);
+  if (changed.includes('query')) trackSearch();
 }
 
 function trackCompassEvent(name, params = {}) {
   window.compassAnalytics?.event(name, params);
 }
 
+function trackSearch() {
+  const query = state.query.trim();
+  if (!query) return;
+  // Free text can contain contact details; never send obvious identifiers.
+  const safeQuery = /[@＠]|https?:|www\.|\d{5,}/i.test(query) ? '[非収集]' : query.slice(0, 100);
+  const count = filterTools(state).length;
+  const params = {
+    search_term: safeQuery,
+    result_count: count,
+    search_scope: state.categories.length || state.prices.length || state.favorites || state.change ? 'filtered' : 'all'
+  };
+  trackCompassEvent('compass_search', params);
+  if (count === 0) trackCompassEvent('compass_search_zero', params);
+}
+
+// 日本語の変換中は動かさず、確定してから探す。
+function onTextInput(input, handler) {
+  input.addEventListener('input', event => { if (!event.isComposing) handler(input.value); });
+  input.addEventListener('compositionend', () => handler(input.value));
+}
+
 function attachListeners() {
   let searchTimer;
-  elements.purposes?.addEventListener('click', event => {
-    const button = event.target.closest('button[data-purpose]');
-    if (!button) return;
-    const purpose = button.dataset.purpose;
-    const wasSelected = elements.category.value === purpose;
-    // Purpose shortcuts start a fresh search; detailed filters can be added afterward.
-    elements.search.value = '';
-    elements.price.value = '';
-    elements.favoritesOnly.checked = false;
-    elements.sort.value = 'default';
-    activeChangeFilter = null;
-    elements.category.value = wasSelected ? '' : purpose;
-    renderUpdateLog(updateLogEntries);
-    trackCompassEvent('compass_purpose', { purpose, selected: !wasSelected });
-    renderTools();
+  onTextInput(elements.search, query => {
+    if (query === state.query) return;
+    setState({ query }, { scroll: false, typing: true });
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(trackSearch, 700);
+  });
+  elements.search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || event.keyCode === 229) return;
+    elements.search.blur();
     scrollToResults();
   });
-  elements.sort.addEventListener('change', () => {
-    trackCompassEvent('compass_sort', { order: elements.sort.value });
-    renderTools();
+
+  elements.purposes.addEventListener('click', event => {
+    const purpose = event.target.closest('button')?.dataset.value;
+    if (!purpose) return;
+    const selected = !(state.categories.length === 1 && state.categories[0] === purpose);
+    trackCompassEvent('compass_purpose', { purpose, selected });
+    setState({ categories: selected ? [purpose] : [] }, { scroll: selected });
   });
-  elements.search.addEventListener('input', () => {
-    renderTools();
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => {
-      const query = elements.search.value.trim();
-      if (query) {
-        // Free text can contain contact details; never send obvious identifiers.
-        const safeQuery = /[@＠]|https?:|www\.|\d{5,}/i.test(query) ? '[非収集]' : query.slice(0, 100);
-        const params = {
-          search_term: safeQuery,
-          result_count: currentResultCount,
-          search_scope: elements.category.value || elements.price.value || elements.favoritesOnly.checked || activeChangeFilter ? 'filtered' : 'all'
-        };
-        trackCompassEvent('compass_search', params);
-        if (currentResultCount === 0) trackCompassEvent('compass_search_zero', params);
-      }
-    }, 700);
-  });
-  elements.category.addEventListener('change', () => {
-    renderTools();
-    if (elements.category.value) trackCompassEvent('compass_filter', { filter_type: 'category', filter_value: elements.category.value });
-  });
-  elements.price.addEventListener('change', () => {
-    renderTools();
-    if (elements.price.value) trackCompassEvent('compass_filter', { filter_type: 'price', filter_value: elements.price.value });
-  });
-  elements.favoritesOnly.addEventListener('change', () => {
-    renderTools();
-    trackCompassEvent('compass_filter', { filter_type: 'favorites', filter_value: elements.favoritesOnly.checked ? 'on' : 'off' });
-  });
-  elements.reset.addEventListener('click', () => {
-    trackCompassEvent('compass_filter_reset');
-    resetFilters();
-  });
-  elements.activeFilters.addEventListener('click', event => {
+
+  elements.filters.addEventListener('click', event => {
     const button = event.target.closest('button[data-filter]');
-    if (!button || !elements.activeFilters.contains(button)) return;
-    switch (button.dataset.filter) {
-      case 'search': elements.search.value = ''; break;
-      case 'category': elements.category.value = ''; break;
-      case 'price': elements.price.value = ''; break;
-      case 'favorites': elements.favoritesOnly.checked = false; break;
-      case 'update':
-        activeChangeFilter = null;
-        renderUpdateLog(updateLogEntries);
-        break;
-      default: return;
-    }
-    trackCompassEvent('compass_filter_remove', { filter_type: button.dataset.filter });
-    renderTools();
+    if (!button) return;
+    removeCondition(button.dataset.filter);
+    elements.openPanel.focus({ preventScroll: true });
   });
+  elements.favoriteView.addEventListener('click', toggleFavoriteView);
 
-  elements.thumbnails.addEventListener('change', event => {
-    localStorage.setItem(THUMBNAIL_KEY, event.target.checked ? 'show' : 'hide');
-    renderTools();
-  });
-
-  elements.updateLog?.addEventListener('click', event => {
+  elements.updateLog.addEventListener('click', event => {
     const button = event.target.closest('.update-log-filter');
     if (!button) return;
     trackCompassEvent('compass_update_filter', { update_date: button.dataset.updateDate, change_type: button.dataset.changeType });
     toggleUpdateFilter(button.dataset.updateDate, button.dataset.changeType);
   });
 
-  elements.grid.addEventListener('click', event => {
-    const emptyReset = event.target.closest('#emptyResetBtn');
-    if (emptyReset) {
-      trackCompassEvent('compass_filter_reset');
-      resetFilters();
-      return;
-    }
-    const button = event.target.closest('.favorite-btn');
-    if (button) {
-      event.preventDefault();
-      event.stopPropagation();
-      trackCompassEvent('compass_favorite', { tool_key: decodeURIComponent(button.dataset.key) });
-      toggleFavorite(decodeURIComponent(button.dataset.key));
-      return;
-    }
+  elements.openPanel.addEventListener('click', openPanel);
+  $('closePanel').addEventListener('click', () => elements.panel.close());
+  elements.panelApply.addEventListener('click', applyPanel);
+  elements.panel.addEventListener('click', event => { if (event.target === elements.panel) elements.panel.close(); });
+  // ×・Esc・外側を押したときは、何も変えない。
+  elements.panel.addEventListener('close', () => {
+    draft = null;
+    if (history.state?.panel) history.back();
+  });
+  window.addEventListener('popstate', onHistoryBack);
+  window.addEventListener('pagehide', rememberScroll);
+  elements.panelReset.addEventListener('click', () => {
+    draft = { ...EMPTY_STATE, favorites: draft.favorites };
+    elements.panelSearch.value = '';
+    renderPanel();
+  });
+  onTextInput(elements.panelSearch, query => {
+    if (!draft) return;
+    draft.query = query;
+    renderPanel();
+  });
+  elements.panelSearch.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) elements.panelSearch.blur();
+  });
+  const pick = (container, choose) => container.addEventListener('click', event => {
+    const value = event.target.closest('button')?.dataset.value;
+    if (value === undefined) return;
+    choose(value);
+    renderPanel();
+  });
+  // 並びをそろえておくと、押した順が違っても同じ条件として扱える。
+  const toggle = (order, chosen, value) => order.filter(item => (item === value) !== chosen.includes(item));
+  pick(elements.panelPurpose, value => { draft.categories = toggle(PURPOSES.map(([key]) => key), draft.categories, value); });
+  pick(elements.panelPrice, value => { draft.prices = toggle(PRICE_ORDER, draft.prices, value); });
+  pick(elements.panelSort, value => { draft.sort = value; });
 
-    const link = event.target.closest('a[href^="https://note.com/"]');
+  elements.grid.addEventListener('click', event => {
+    const exit = event.target.closest('button[data-filter]');
+    if (exit) {
+      removeCondition(exit.dataset.filter);
+      return;
+    }
+    const favorite = event.target.closest('.favorite-btn');
+    if (favorite) {
+      toggleFavorite(favorite);
+      return;
+    }
+    const link = event.target.closest('.card-link');
     if (!link) return;
-    const card = link.closest('.card');
-    const toolName = card?.querySelector('.card-title')?.textContent?.trim() || '';
-    const author = card?.querySelector('.card-author')?.textContent?.trim() || '';
     trackCompassEvent('tool_article_click', {
-      tool_name: toolName,
-      author,
+      tool_name: link.textContent.trim(),
+      author: link.closest('.card').querySelector('.card-author').textContent.trim(),
       link_url: link.href
     });
   });
 
-  elements.grid.addEventListener('error', removeBrokenThumbnail, true);
-}
-
-function restoreDisplaySettings() {
-  const saved = localStorage.getItem(THUMBNAIL_KEY);
-  if (saved === 'show' || saved === 'hide') {
-    elements.thumbnails.checked = saved === 'show';
-  }
+  elements.grid.addEventListener('error', event => {
+    if (event.target.matches?.('.card-thumbnail')) event.target.remove();
+  }, true);
 }
 
 async function loadTools() {
@@ -571,24 +773,21 @@ async function loadTools() {
     const rows = parseCSV(await response.text())
       .filter(row => row.some(cell => cell.trim() !== ''));
 
-    allTools = rows.slice(1).map(rowToTool);
-    populateFilters();
+    allTools = rows.slice(1).map(rowToTool).map(prepareSearchText);
+    const opened = history.state; // 読み込み直したときは、前の条件と位置から
+    if (opened?.view) state = opened.view;
+    else state.query = elements.search.value;
+    history.scrollRestoration = 'manual';
+    history.replaceState({ ...opened, view: state, panel: false }, '');
     updatePageDate();
-    renderTools();
     attachListeners();
+    show(opened?.scrollY || 0);
   } catch (error) {
     console.error(error);
     elements.grid.innerHTML = `<div class="empty-state">データの読み込みに失敗しました。<br>エラー: ${escapeHTML(error.message)}</div>`;
   }
 }
 
-restoreDisplaySettings();
+showThumbnails = localStorage.getItem(THUMBNAIL_KEY) !== 'hide';
 loadUpdateLog();
 loadTools();
-
-
-
-
-
-
-
