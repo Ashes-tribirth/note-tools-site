@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T15:40:20.032836+00:00",
+  "generatedAt": "2026-12-24T21:16:12.150336+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -9,11 +9,11 @@
       "previousStart": "2026-12-11",
       "previousEnd": "2026-12-17",
       "current": {
-        "users": 20,
-        "sessions": 71,
-        "views": 124,
-        "searches": 10,
-        "clicks": 12
+        "users": 21,
+        "sessions": 73,
+        "views": 129,
+        "searches": 11,
+        "clicks": 13
       },
       "previous": {
         "users": 6,
@@ -67,10 +67,10 @@
         },
         {
           "date": "2026-12-24",
-          "users": 15,
-          "views": 34,
-          "searches": 9,
-          "clicks": 4
+          "users": 16,
+          "views": 39,
+          "searches": 10,
+          "clicks": 5
         }
       ],
       "tools": {
@@ -87,6 +87,13 @@
             "name": "PostStudio",
             "author": "ウミノ｜AIとマーケティングの専門家",
             "category": "画像・デザインを作る",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "note_work（note制作フォルダ）",
+            "author": "ふな",
+            "category": "保存・管理する",
             "count": 1,
             "previous": 0
           },
@@ -138,13 +145,6 @@
             "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "サムネ盛丸（モリマル）",
-            "author": "M橋D輔さん",
-            "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
           }
         ],
         "withheld": 0
@@ -152,7 +152,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 10
+        "withheld": 11
       },
       "zeroSearches": {
         "status": "ok",
@@ -236,15 +236,15 @@
         },
         {
           "name": "直接アクセス",
-          "count": 55
+          "count": 57
         },
         {
           "name": "その他",
-          "count": 7
+          "count": 8
         }
       ],
       "audience": {
-        "new": 14,
+        "new": 15,
         "returning": 8
       }
     },
@@ -254,11 +254,11 @@
       "previousStart": "2026-10-26",
       "previousEnd": "2026-11-24",
       "current": {
-        "users": 30,
-        "sessions": 196,
-        "views": 285,
-        "searches": 14,
-        "clicks": 17
+        "users": 31,
+        "sessions": 198,
+        "views": 290,
+        "searches": 15,
+        "clicks": 18
       },
       "previous": {
         "users": 9,
@@ -473,10 +473,10 @@
         },
         {
           "date": "2026-12-24",
-          "users": 15,
-          "views": 34,
-          "searches": 9,
-          "clicks": 4
+          "users": 16,
+          "views": 39,
+          "searches": 10,
+          "clicks": 5
         }
       ],
       "tools": {
@@ -525,6 +525,13 @@
             "previous": 0
           },
           {
+            "name": "note_work（note制作フォルダ）",
+            "author": "ふな",
+            "category": "保存・管理する",
+            "count": 1,
+            "previous": 0
+          },
+          {
             "name": "noteフォロー片想い両想い",
             "author": "beer",
             "category": "交流・通知を管理する",
@@ -544,13 +551,6 @@
             "category": "記事を書く・編集する",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "note見出し画像メーカー",
-            "author": "humble whale358",
-            "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
           }
         ],
         "withheld": 0
@@ -558,7 +558,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 14
+        "withheld": 15
       },
       "zeroSearches": {
         "status": "ok",
@@ -642,21 +642,89 @@
         },
         {
           "name": "直接アクセス",
-          "count": 175
+          "count": 177
         },
         {
           "name": "その他",
-          "count": 9
+          "count": 10
         }
       ],
       "audience": {
-        "new": 25,
+        "new": 26,
         "returning": 10
       }
     },
     "today": {
-      "status": "pending",
-      "reason": "今日の最初の1時間が終わると集計します"
+      "start": "2026-12-25",
+      "end": "2026-12-25",
+      "previousStart": "2026-12-24",
+      "previousEnd": "2026-12-24",
+      "current": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "previous": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "daily": [
+        {
+          "date": "2026-12-25",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
+        }
+      ],
+      "tools": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "keywords": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "zeroSearches": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "filters": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "sources": [
+        {
+          "name": "note",
+          "count": 0
+        },
+        {
+          "name": "検索エンジン",
+          "count": 0
+        },
+        {
+          "name": "直接アクセス",
+          "count": 0
+        },
+        {
+          "name": "その他",
+          "count": 0
+        }
+      ],
+      "audience": {
+        "new": 0,
+        "returning": 0
+      },
+      "throughHour": 6
     }
   },
   "warnings": []
