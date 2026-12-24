@@ -1,5 +1,36 @@
 [
   {
+    "date": "2026-12-24",
+    "summary": "追加18件　更新2件",
+    "changes": {
+      "added": [
+        "露出力指数（仮）計算ツール",
+        "スキの足あと（試用版）",
+        "noteアクセス解析HTMLツール",
+        "価格と手取りの設計室",
+        "NOTE画像マーカー",
+        "note Finder",
+        "展示室（3Dの街）",
+        "AI Anime Generator v1.5",
+        "note公開前タグ確認スニペット",
+        "note Growth Planner",
+        "LUMINA note記事分析テンプレート Ver.1.0",
+        "noteハッシュタグ点検スクリプト",
+        "note投稿改善ノート",
+        "赤柴の一字鑑定所",
+        "note内部APIツールキット",
+        "note×生成AI実践キット",
+        "Antigravity有料note制作スキル一式",
+        "SmartNote"
+      ],
+      "updated": [
+        "note Circle",
+        "Last One Click"
+      ],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-21",
     "summary": "追加4件",
     "changes": {

@@ -301,7 +301,7 @@ function renderUpdateLog(updates) {
 
 async function loadUpdateLog() {
   try {
-    const response = await fetch('./updates.json?v=20261221-roll');
+    const response = await fetch('./updates.json?v=20261224-roll');
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
     updateLogEntries = await response.json();
     renderUpdateLog(updateLogEntries);
@@ -796,7 +796,7 @@ function attachListeners() {
 
 async function loadTools() {
   try {
-    const response = await fetch('./note%20tools.csv?v=20261221-roll');
+    const response = await fetch('./note%20tools.csv?v=20261224-roll');
     if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
 
     const rows = parseCSV(await response.text())
