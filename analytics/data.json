@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T00:16:47.604149+00:00",
+  "generatedAt": "2026-12-24T06:11:09.969800+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -189,7 +189,7 @@
         },
         {
           "name": "その他",
-          "count": 2
+          "count": 1
         }
       ],
       "audience": {
@@ -571,7 +571,7 @@
         },
         {
           "name": "その他",
-          "count": 4
+          "count": 3
         }
       ],
       "audience": {
@@ -585,31 +585,39 @@
       "previousStart": "2026-12-23",
       "previousEnd": "2026-12-23",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 3,
+        "sessions": 4,
+        "views": 7,
         "searches": 0,
-        "clicks": 0
+        "clicks": 1
       },
       "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
+        "users": 2,
+        "sessions": 4,
+        "views": 4,
+        "searches": 1,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2026-12-24",
-          "users": 0,
-          "views": 0,
+          "users": 3,
+          "views": 7,
           "searches": 0,
-          "clicks": 0
+          "clicks": 1
         }
       ],
       "tools": {
         "status": "ok",
-        "rows": [],
+        "rows": [
+          {
+            "name": "noteフォロー片想い両想い",
+            "author": "beer",
+            "category": "交流・通知を管理する",
+            "count": 1,
+            "previous": 0
+          }
+        ],
         "withheld": 0
       },
       "keywords": {
@@ -624,13 +632,32 @@
       },
       "filters": {
         "status": "ok",
-        "rows": [],
+        "rows": [
+          {
+            "name": "交流・通知を管理する",
+            "kind": "カテゴリ",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "表示・操作環境を変える",
+            "kind": "カテゴリ",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "記事を探す・読む",
+            "kind": "カテゴリ",
+            "count": 1,
+            "previous": 0
+          }
+        ],
         "withheld": 0
       },
       "sources": [
         {
           "name": "note",
-          "count": 0
+          "count": 1
         },
         {
           "name": "検索エンジン",
@@ -638,7 +665,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 0
+          "count": 3
         },
         {
           "name": "その他",
@@ -646,10 +673,10 @@
         }
       ],
       "audience": {
-        "new": 0,
-        "returning": 0
+        "new": 2,
+        "returning": 1
       },
-      "throughHour": 9
+      "throughHour": 15
     }
   },
   "warnings": []
