@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T15:41:04.516872+00:00",
+  "generatedAt": "2026-12-25T21:18:01.829529+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -9,11 +9,11 @@
       "previousStart": "2026-12-12",
       "previousEnd": "2026-12-18",
       "current": {
-        "users": 23,
-        "sessions": 81,
-        "views": 143,
+        "users": 24,
+        "sessions": 82,
+        "views": 144,
         "searches": 11,
-        "clicks": 13
+        "clicks": 14
       },
       "previous": {
         "users": 6,
@@ -67,10 +67,10 @@
         },
         {
           "date": "2026-12-25",
-          "users": 4,
-          "views": 22,
+          "users": 5,
+          "views": 23,
           "searches": 0,
-          "clicks": 0
+          "clicks": 1
         }
       ],
       "tools": {
@@ -81,6 +81,13 @@
             "author": "ウミノ｜AIとマーケティングの専門家",
             "category": "記事を書く・編集する",
             "count": 2,
+            "previous": 0
+          },
+          {
+            "name": "Observe",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "活動を分析・記録する",
+            "count": 1,
             "previous": 0
           },
           {
@@ -138,13 +145,6 @@
             "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "おへんじ帖MCP",
-            "author": "はしゃも｜感情構造エンジニア",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
           }
         ],
         "withheld": 0
@@ -187,6 +187,12 @@
             "previous": 0
           },
           {
+            "name": "活動を分析・記録する",
+            "kind": "カテゴリ",
+            "count": 3,
+            "previous": 0
+          },
+          {
             "name": "データを取得・出力する",
             "kind": "カテゴリ",
             "count": 2,
@@ -201,12 +207,6 @@
           {
             "name": "条件付き無料",
             "kind": "料金",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "活動を分析・記録する",
-            "kind": "カテゴリ",
             "count": 2,
             "previous": 0
           },
@@ -228,7 +228,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 15
+          "count": 16
         },
         {
           "name": "検索エンジン",
@@ -244,7 +244,7 @@
         }
       ],
       "audience": {
-        "new": 17,
+        "new": 18,
         "returning": 8
       }
     },
@@ -254,11 +254,11 @@
       "previousStart": "2026-10-27",
       "previousEnd": "2026-11-25",
       "current": {
-        "users": 33,
-        "sessions": 209,
-        "views": 312,
+        "users": 34,
+        "sessions": 210,
+        "views": 313,
         "searches": 15,
-        "clicks": 18
+        "clicks": 19
       },
       "previous": {
         "users": 9,
@@ -473,10 +473,10 @@
         },
         {
           "date": "2026-12-25",
-          "users": 4,
-          "views": 22,
+          "users": 5,
+          "views": 23,
           "searches": 0,
-          "clicks": 0
+          "clicks": 1
         }
       ],
       "tools": {
@@ -518,6 +518,13 @@
             "previous": 0
           },
           {
+            "name": "Observe",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "活動を分析・記録する",
+            "count": 1,
+            "previous": 0
+          },
+          {
             "name": "PostStudio",
             "author": "ウミノ｜AIとマーケティングの専門家",
             "category": "画像・デザインを作る",
@@ -542,13 +549,6 @@
             "name": "note・ブログ用 アイキャッチ簡単ジェネレーター",
             "author": "きつね｜半導体エンジニアのAI収益化・検証ログ",
             "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note一次情報発掘ツール",
-            "author": "S46ラボ|とにかく売るのが好きな人",
-            "category": "記事を書く・編集する",
             "count": 1,
             "previous": 0
           }
@@ -593,6 +593,12 @@
             "previous": 2
           },
           {
+            "name": "活動を分析・記録する",
+            "kind": "カテゴリ",
+            "count": 3,
+            "previous": 0
+          },
+          {
             "name": "データを取得・出力する",
             "kind": "カテゴリ",
             "count": 2,
@@ -607,12 +613,6 @@
           {
             "name": "条件付き無料",
             "kind": "料金",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "活動を分析・記録する",
-            "kind": "カテゴリ",
             "count": 2,
             "previous": 0
           },
@@ -634,7 +634,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 18
+          "count": 19
         },
         {
           "name": "検索エンジン",
@@ -650,13 +650,81 @@
         }
       ],
       "audience": {
-        "new": 28,
+        "new": 29,
         "returning": 10
       }
     },
     "today": {
-      "status": "pending",
-      "reason": "今日の最初の1時間が終わると集計します"
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "previousStart": "2026-12-25",
+      "previousEnd": "2026-12-25",
+      "current": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "previous": {
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
+      },
+      "daily": [
+        {
+          "date": "2026-12-26",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
+        }
+      ],
+      "tools": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "keywords": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "zeroSearches": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "filters": {
+        "status": "ok",
+        "rows": [],
+        "withheld": 0
+      },
+      "sources": [
+        {
+          "name": "note",
+          "count": 0
+        },
+        {
+          "name": "検索エンジン",
+          "count": 0
+        },
+        {
+          "name": "直接アクセス",
+          "count": 0
+        },
+        {
+          "name": "その他",
+          "count": 0
+        }
+      ],
+      "audience": {
+        "new": 0,
+        "returning": 0
+      },
+      "throughHour": 6
     }
   },
   "warnings": []
