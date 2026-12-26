@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T05:47:04.286918+00:00",
+  "generatedAt": "2026-12-26T14:52:55.847690+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -667,9 +667,9 @@
         "clicks": 0
       },
       "previous": {
-        "users": 2,
-        "sessions": 4,
-        "views": 10,
+        "users": 4,
+        "sessions": 8,
+        "views": 16,
         "searches": 0,
         "clicks": 0
       },
@@ -724,7 +724,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 14
+      "throughHour": 23
     }
   },
   "warnings": []
