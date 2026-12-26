@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T14:52:55.847690+00:00",
+  "generatedAt": "2026-12-26T20:06:32.340967+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-19",
-      "end": "2026-12-25",
-      "previousStart": "2026-12-12",
-      "previousEnd": "2026-12-18",
+      "start": "2026-12-20",
+      "end": "2026-12-26",
+      "previousStart": "2026-12-13",
+      "previousEnd": "2026-12-19",
       "current": {
-        "users": 24,
-        "sessions": 82,
-        "views": 144,
+        "users": 23,
+        "sessions": 74,
+        "views": 126,
         "searches": 11,
-        "clicks": 14
+        "clicks": 8
       },
       "previous": {
-        "users": 6,
-        "sessions": 14,
-        "views": 29,
+        "users": 5,
+        "sessions": 17,
+        "views": 40,
         "searches": 0,
-        "clicks": 1
+        "clicks": 7
       },
       "daily": [
-        {
-          "date": "2026-12-19",
-          "users": 2,
-          "views": 18,
-          "searches": 0,
-          "clicks": 6
-        },
         {
           "date": "2026-12-20",
           "users": 1,
@@ -71,29 +64,22 @@
           "views": 23,
           "searches": 0,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-26",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
           {
-            "name": "note工房",
-            "author": "ウミノ｜AIとマーケティングの専門家",
-            "category": "記事を書く・編集する",
-            "count": 2,
-            "previous": 0
-          },
-          {
             "name": "Observe",
             "author": "はしゃも｜感情構造エンジニア",
             "category": "活動を分析・記録する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "PostStudio",
-            "author": "ウミノ｜AIとマーケティングの専門家",
-            "category": "画像・デザインを作る",
             "count": 1,
             "previous": 0
           },
@@ -112,20 +98,6 @@
             "previous": 0
           },
           {
-            "name": "note・ブログ用 アイキャッチ簡単ジェネレーター",
-            "author": "きつね｜半導体エンジニアのAI収益化・検証ログ",
-            "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note一次情報発掘ツール",
-            "author": "S46ラボ|とにかく売るのが好きな人",
-            "category": "記事を書く・編集する",
-            "count": 1,
-            "previous": 0
-          },
-          {
             "name": "note共同マガジン通知フィルター",
             "author": "ひゅー｜挑戦と思考整理を楽しむ。note",
             "category": "交流・通知を管理する",
@@ -133,16 +105,30 @@
             "previous": 0
           },
           {
-            "name": "note見出し画像メーカー",
-            "author": "humble whale358",
-            "category": "画像・デザインを作る",
+            "name": "note工房",
+            "author": "ウミノ｜AIとマーケティングの専門家",
+            "category": "記事を書く・編集する",
             "count": 1,
-            "previous": 0
+            "previous": 1
           },
           {
             "name": "おへんじ帖",
             "author": "はしゃも｜感情構造エンジニア",
             "category": "交流・通知を管理する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "おへんじ帖MCP",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "交流・通知を管理する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "積み上げノート",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "活動を分析・記録する",
             "count": 1,
             "previous": 0
           }
@@ -228,7 +214,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 16
+          "count": 14
         },
         {
           "name": "検索エンジン",
@@ -236,7 +222,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 65
+          "count": 59
         },
         {
           "name": "その他",
@@ -244,37 +230,30 @@
         }
       ],
       "audience": {
-        "new": 18,
-        "returning": 8
+        "new": 17,
+        "returning": 7
       }
     },
     "30": {
-      "start": "2026-11-26",
-      "end": "2026-12-25",
-      "previousStart": "2026-10-27",
-      "previousEnd": "2026-11-25",
+      "start": "2026-11-27",
+      "end": "2026-12-26",
+      "previousStart": "2026-10-28",
+      "previousEnd": "2026-11-26",
       "current": {
         "users": 34,
-        "sessions": 210,
-        "views": 313,
+        "sessions": 209,
+        "views": 312,
         "searches": 15,
         "clicks": 19
       },
       "previous": {
         "users": 9,
-        "sessions": 38,
-        "views": 83,
+        "sessions": 37,
+        "views": 82,
         "searches": 17,
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-11-26",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-27",
           "users": 2,
@@ -477,6 +456,13 @@
           "views": 23,
           "searches": 0,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-26",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -642,7 +628,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 188
+          "count": 187
         },
         {
           "name": "その他",
@@ -655,10 +641,10 @@
       }
     },
     "today": {
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "previousStart": "2026-12-25",
-      "previousEnd": "2026-12-25",
+      "start": "2026-12-27",
+      "end": "2026-12-27",
+      "previousStart": "2026-12-26",
+      "previousEnd": "2026-12-26",
       "current": {
         "users": 0,
         "sessions": 0,
@@ -667,15 +653,15 @@
         "clicks": 0
       },
       "previous": {
-        "users": 4,
-        "sessions": 8,
-        "views": 16,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "users": 0,
           "views": 0,
           "searches": 0,
@@ -724,7 +710,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 23
+      "throughHour": 5
     }
   },
   "warnings": []
