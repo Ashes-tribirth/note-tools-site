@@ -1,5 +1,35 @@
 [
   {
+    "date": "2026-12-27",
+    "summary": "追加16件　更新3件",
+    "changes": {
+      "added": [
+        "My note Reader",
+        "note画像枚数カウンター",
+        "note通知カウンター（Chrome拡張）",
+        "AI記事コピペ整形ツール",
+        "noteの保存箱",
+        "note解析",
+        "note Checker（相互フォロワーチェッカー）",
+        "note原稿貼り付け検査ツール",
+        "記号おそうじ",
+        "noteフォロー候補リスト",
+        "note文字数点検スクリプト",
+        "note公開時刻点検スクリプト",
+        "note画像配置点検スクリプト",
+        "My note Explorer",
+        "いろことば",
+        "note文字数カウント（公開記事・下書き）"
+      ],
+      "updated": [
+        "Pirates' Editor for note（Pen）",
+        "Antigravity有料note制作スキル一式",
+        "note公開後7日間比較スニペット"
+      ],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-24",
     "summary": "追加18件　更新2件",
     "changes": {
