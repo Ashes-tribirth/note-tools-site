@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T20:38:25.875944+00:00",
+  "generatedAt": "2026-12-28T06:16:26.036584+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -646,31 +646,39 @@
       "previousStart": "2026-12-27",
       "previousEnd": "2026-12-27",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 1,
+        "views": 1,
         "searches": 0,
-        "clicks": 0
+        "clicks": 1
       },
       "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
+        "users": 1,
+        "sessions": 1,
+        "views": 4,
+        "searches": 1,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2026-12-28",
-          "users": 0,
-          "views": 0,
+          "users": 1,
+          "views": 1,
           "searches": 0,
-          "clicks": 0
+          "clicks": 1
         }
       ],
       "tools": {
         "status": "ok",
-        "rows": [],
+        "rows": [
+          {
+            "name": "noteを縦書きに変えるツール",
+            "author": "藍月乃音（あいつき）",
+            "category": "画像・デザインを作る",
+            "count": 1,
+            "previous": 0
+          }
+        ],
         "withheld": 0
       },
       "keywords": {
@@ -691,7 +699,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 0
+          "count": 1
         },
         {
           "name": "検索エンジン",
@@ -707,10 +715,10 @@
         }
       ],
       "audience": {
-        "new": 0,
+        "new": 1,
         "returning": 0
       },
-      "throughHour": 5
+      "throughHour": 15
     }
   },
   "warnings": []
