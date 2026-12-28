@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T06:16:26.036584+00:00",
+  "generatedAt": "2026-12-28T18:58:14.330446+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-21",
-      "end": "2026-12-27",
-      "previousStart": "2026-12-14",
-      "previousEnd": "2026-12-20",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "previousStart": "2026-12-15",
+      "previousEnd": "2026-12-21",
       "current": {
-        "users": 23,
-        "sessions": 65,
-        "views": 104,
+        "users": 25,
+        "sessions": 64,
+        "views": 96,
         "searches": 12,
-        "clicks": 8
+        "clicks": 10
       },
       "previous": {
         "users": 5,
-        "sessions": 27,
-        "views": 66,
+        "sessions": 37,
+        "views": 81,
         "searches": 0,
         "clicks": 7
       },
       "daily": [
-        {
-          "date": "2026-12-21",
-          "users": 2,
-          "views": 15,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-12-22",
           "users": 1,
@@ -71,6 +64,13 @@
           "views": 4,
           "searches": 1,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-28",
+          "users": 3,
+          "views": 7,
+          "searches": 0,
+          "clicks": 2
         }
       ],
       "tools": {
@@ -87,6 +87,13 @@
             "name": "note_work（note制作フォルダ）",
             "author": "ふな",
             "category": "保存・管理する",
+            "count": 1,
+            "previous": 0
+          },
+          {
+            "name": "noteを縦書きに変えるツール",
+            "author": "藍月乃音（あいつき）",
+            "category": "画像・デザインを作る",
             "count": 1,
             "previous": 0
           },
@@ -126,6 +133,13 @@
             "previous": 0
           },
           {
+            "name": "レイニャ式「記事棚卸しツール」Ver.1.1",
+            "author": "灯の旅人｜創作と人の心を観測する人",
+            "category": "活動を分析・記録する",
+            "count": 1,
+            "previous": 0
+          },
+          {
             "name": "積み上げノート",
             "author": "はしゃも｜感情構造エンジニア",
             "category": "活動を分析・記録する",
@@ -151,13 +165,13 @@
           {
             "name": "記事を書く・編集する",
             "kind": "カテゴリ",
-            "count": 7,
+            "count": 8,
             "previous": 0
           },
           {
             "name": "無料",
             "kind": "料金",
-            "count": 4,
+            "count": 5,
             "previous": 0
           },
           {
@@ -214,7 +228,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 14
+          "count": 19
         },
         {
           "name": "検索エンジン",
@@ -222,7 +236,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 50
+          "count": 44
         },
         {
           "name": "その他",
@@ -230,21 +244,21 @@
         }
       ],
       "audience": {
-        "new": 17,
-        "returning": 7
+        "new": 19,
+        "returning": 8
       }
     },
     "30": {
-      "start": "2026-11-28",
-      "end": "2026-12-27",
-      "previousStart": "2026-10-29",
-      "previousEnd": "2026-11-27",
+      "start": "2026-11-29",
+      "end": "2026-12-28",
+      "previousStart": "2026-10-30",
+      "previousEnd": "2026-11-28",
       "current": {
-        "users": 34,
-        "sessions": 208,
-        "views": 314,
+        "users": 36,
+        "sessions": 216,
+        "views": 321,
         "searches": 16,
-        "clicks": 19
+        "clicks": 21
       },
       "previous": {
         "users": 9,
@@ -254,13 +268,6 @@
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-11-28",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-11-29",
           "users": 1,
@@ -463,6 +470,13 @@
           "views": 4,
           "searches": 1,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-28",
+          "users": 3,
+          "views": 7,
+          "searches": 0,
+          "clicks": 2
         }
       ],
       "tools": {
@@ -525,16 +539,16 @@
             "previous": 0
           },
           {
-            "name": "noteフォロー片想い両想い",
-            "author": "beer",
-            "category": "交流・通知を管理する",
+            "name": "noteを縦書きに変えるツール",
+            "author": "藍月乃音（あいつき）",
+            "category": "画像・デザインを作る",
             "count": 1,
             "previous": 0
           },
           {
-            "name": "note・ブログ用 アイキャッチ簡単ジェネレーター",
-            "author": "きつね｜半導体エンジニアのAI収益化・検証ログ",
-            "category": "画像・デザインを作る",
+            "name": "noteフォロー片想い両想い",
+            "author": "beer",
+            "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
           }
@@ -557,13 +571,13 @@
           {
             "name": "記事を書く・編集する",
             "kind": "カテゴリ",
-            "count": 7,
+            "count": 8,
             "previous": 0
           },
           {
             "name": "無料",
             "kind": "料金",
-            "count": 4,
+            "count": 5,
             "previous": 1
           },
           {
@@ -620,7 +634,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 19
+          "count": 24
         },
         {
           "name": "検索エンジン",
@@ -628,7 +642,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 187
+          "count": 190
         },
         {
           "name": "その他",
@@ -636,49 +650,41 @@
         }
       ],
       "audience": {
-        "new": 29,
-        "returning": 10
+        "new": 31,
+        "returning": 11
       }
     },
     "today": {
-      "start": "2026-12-28",
-      "end": "2026-12-28",
-      "previousStart": "2026-12-27",
-      "previousEnd": "2026-12-27",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "previousStart": "2026-12-28",
+      "previousEnd": "2026-12-28",
       "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 1,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
-        "clicks": 1
+        "clicks": 0
       },
       "previous": {
-        "users": 1,
-        "sessions": 1,
-        "views": 4,
-        "searches": 1,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-28",
-          "users": 1,
-          "views": 1,
+          "date": "2026-12-29",
+          "users": 0,
+          "views": 0,
           "searches": 0,
-          "clicks": 1
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
-        "rows": [
-          {
-            "name": "noteを縦書きに変えるツール",
-            "author": "藍月乃音（あいつき）",
-            "category": "画像・デザインを作る",
-            "count": 1,
-            "previous": 0
-          }
-        ],
+        "rows": [],
         "withheld": 0
       },
       "keywords": {
@@ -699,7 +705,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 1
+          "count": 0
         },
         {
           "name": "検索エンジン",
@@ -715,10 +721,10 @@
         }
       ],
       "audience": {
-        "new": 1,
+        "new": 0,
         "returning": 0
       },
-      "throughHour": 15
+      "throughHour": 3
     }
   },
   "warnings": []
