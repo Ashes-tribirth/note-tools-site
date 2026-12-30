@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T06:12:22.434081+00:00",
+  "generatedAt": "2026-12-30T16:01:57.395918+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-23",
-      "end": "2026-12-29",
-      "previousStart": "2026-12-16",
-      "previousEnd": "2026-12-22",
+      "start": "2026-12-24",
+      "end": "2026-12-30",
+      "previousStart": "2026-12-17",
+      "previousEnd": "2026-12-23",
       "current": {
-        "users": 26,
-        "sessions": 60,
-        "views": 91,
+        "users": 22,
+        "sessions": 49,
+        "views": 77,
         "searches": 12,
-        "clicks": 10
+        "clicks": 9
       },
       "previous": {
-        "users": 3,
-        "sessions": 37,
-        "views": 76,
-        "searches": 0,
-        "clicks": 6
+        "users": 9,
+        "sessions": 49,
+        "views": 92,
+        "searches": 1,
+        "clicks": 8
       },
       "daily": [
-        {
-          "date": "2026-12-23",
-          "users": 7,
-          "views": 16,
-          "searches": 1,
-          "clicks": 2
-        },
         {
           "date": "2026-12-24",
           "users": 16,
@@ -71,11 +64,25 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-30",
+          "users": 1,
+          "views": 2,
+          "searches": 1,
+          "clicks": 1
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
+          {
+            "name": "おへんじ帖",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "交流・通知を管理する",
+            "count": 2,
+            "previous": 0
+          },
           {
             "name": "Observe",
             "author": "はしゃも｜感情構造エンジニア",
@@ -100,27 +107,6 @@
           {
             "name": "noteフォロー片想い両想い",
             "author": "beer",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note共同マガジン通知フィルター",
-            "author": "ひゅー｜挑戦と思考整理を楽しむ。note",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note工房",
-            "author": "ウミノ｜AIとマーケティングの専門家",
-            "category": "記事を書く・編集する",
-            "count": 1,
-            "previous": 1
-          },
-          {
-            "name": "おへんじ帖",
-            "author": "はしゃも｜感情構造エンジニア",
             "category": "交流・通知を管理する",
             "count": 1,
             "previous": 0
@@ -165,23 +151,11 @@
           {
             "name": "記事を書く・編集する",
             "kind": "カテゴリ",
-            "count": 8,
-            "previous": 0
-          },
-          {
-            "name": "無料",
-            "kind": "料金",
             "count": 5,
-            "previous": 0
+            "previous": 3
           },
           {
             "name": "活動を分析・記録する",
-            "kind": "カテゴリ",
-            "count": 4,
-            "previous": 0
-          },
-          {
-            "name": "表示・操作環境を変える",
             "kind": "カテゴリ",
             "count": 4,
             "previous": 0
@@ -205,10 +179,10 @@
             "previous": 0
           },
           {
-            "name": "条件付き無料",
+            "name": "無料",
             "kind": "料金",
             "count": 2,
-            "previous": 0
+            "previous": 3
           },
           {
             "name": "画像・デザインを作る",
@@ -217,9 +191,21 @@
             "previous": 0
           },
           {
+            "name": "表示・操作環境を変える",
+            "kind": "カテゴリ",
+            "count": 2,
+            "previous": 2
+          },
+          {
             "name": "記事を探す・読む",
             "kind": "カテゴリ",
             "count": 2,
+            "previous": 0
+          },
+          {
+            "name": "月額・メンバーシップ",
+            "kind": "料金",
+            "count": 1,
             "previous": 0
           }
         ],
@@ -228,7 +214,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 19
+          "count": 11
         },
         {
           "name": "検索エンジン",
@@ -236,45 +222,38 @@
         },
         {
           "name": "直接アクセス",
-          "count": 40
+          "count": 38
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 0
         }
       ],
       "audience": {
-        "new": 20,
-        "returning": 8
+        "new": 17,
+        "returning": 5
       }
     },
     "30": {
-      "start": "2026-11-30",
-      "end": "2026-12-29",
-      "previousStart": "2026-10-31",
-      "previousEnd": "2026-11-29",
+      "start": "2026-12-01",
+      "end": "2026-12-30",
+      "previousStart": "2026-11-01",
+      "previousEnd": "2026-11-30",
       "current": {
         "users": 36,
         "sessions": 216,
-        "views": 322,
-        "searches": 16,
-        "clicks": 21
+        "views": 323,
+        "searches": 17,
+        "clicks": 22
       },
       "previous": {
         "users": 10,
-        "sessions": 40,
-        "views": 85,
+        "sessions": 41,
+        "views": 86,
         "searches": 17,
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-11-30",
-          "users": 1,
-          "views": 1,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-12-01",
           "users": 0,
@@ -477,6 +456,13 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2026-12-30",
+          "users": 1,
+          "views": 2,
+          "searches": 1,
+          "clicks": 1
         }
       ],
       "tools": {
@@ -493,6 +479,13 @@
             "name": "note工房",
             "author": "ウミノ｜AIとマーケティングの専門家",
             "category": "記事を書く・編集する",
+            "count": 2,
+            "previous": 0
+          },
+          {
+            "name": "おへんじ帖",
+            "author": "はしゃも｜感情構造エンジニア",
+            "category": "交流・通知を管理する",
             "count": 2,
             "previous": 0
           },
@@ -544,13 +537,6 @@
             "category": "画像・デザインを作る",
             "count": 1,
             "previous": 0
-          },
-          {
-            "name": "noteフォロー片想い両想い",
-            "author": "beer",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
           }
         ],
         "withheld": 0
@@ -558,7 +544,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 16
+        "withheld": 17
       },
       "zeroSearches": {
         "status": "ok",
@@ -655,16 +641,16 @@
       }
     },
     "today": {
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "previousStart": "2026-12-29",
-      "previousEnd": "2026-12-29",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "previousStart": "2026-12-30",
+      "previousEnd": "2026-12-30",
       "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 2,
-        "searches": 1,
-        "clicks": 1
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
       },
       "previous": {
         "users": 0,
@@ -675,30 +661,22 @@
       },
       "daily": [
         {
-          "date": "2026-12-30",
-          "users": 1,
-          "views": 2,
-          "searches": 1,
-          "clicks": 1
+          "date": "2026-12-31",
+          "users": 0,
+          "views": 0,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
-        "rows": [
-          {
-            "name": "おへんじ帖",
-            "author": "はしゃも｜感情構造エンジニア",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
-          }
-        ],
+        "rows": [],
         "withheld": 0
       },
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 1
+        "withheld": 0
       },
       "zeroSearches": {
         "status": "ok",
@@ -721,7 +699,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 1
+          "count": 0
         },
         {
           "name": "その他",
@@ -730,9 +708,9 @@
       ],
       "audience": {
         "new": 0,
-        "returning": 1
+        "returning": 0
       },
-      "throughHour": 15
+      "throughHour": 1
     }
   },
   "warnings": []
