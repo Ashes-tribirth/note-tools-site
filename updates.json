@@ -1,5 +1,34 @@
 [
   {
+    "date": "2026-12-30",
+    "summary": "追加15件　更新3件",
+    "changes": {
+      "added": [
+        "noterマップ",
+        "sheetkit（シートキット）",
+        "note Party",
+        "note締め点検スクリプト",
+        "建前と本音の書き初めメーカー",
+        "NoteClip",
+        "パーソナルブランドポスタービルダー",
+        "noteマガジンバナー 合成・プレビューツール",
+        "note_eyecatch_composer",
+        "AI DESK",
+        "有料・無料記事の月別PV集計Python",
+        "note記事のスキ一覧リスト表示",
+        "overlap.py（記事の重複チェック）",
+        "noteアクセス分析シート（7日間の実践講座）",
+        "コトシク｜note市場リサーチ v4.0"
+      ],
+      "updated": [
+        "Followverse for note",
+        "Pirates' Editor for note（Pen）",
+        "有料noteの無料部分チェッカー"
+      ],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-27",
     "summary": "追加16件　更新3件",
     "changes": {
