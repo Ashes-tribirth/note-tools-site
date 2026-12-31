@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T06:11:06.690797+00:00",
+  "generatedAt": "2026-12-31T16:21:49.887968+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-24",
-      "end": "2026-12-30",
-      "previousStart": "2026-12-17",
-      "previousEnd": "2026-12-23",
+      "start": "2026-12-25",
+      "end": "2026-12-31",
+      "previousStart": "2026-12-18",
+      "previousEnd": "2026-12-24",
       "current": {
-        "users": 22,
-        "sessions": 49,
-        "views": 77,
-        "searches": 12,
-        "clicks": 9
+        "users": 9,
+        "sessions": 25,
+        "views": 40,
+        "searches": 2,
+        "clicks": 4
       },
       "previous": {
-        "users": 9,
-        "sessions": 49,
-        "views": 92,
-        "searches": 1,
-        "clicks": 8
+        "users": 21,
+        "sessions": 73,
+        "views": 129,
+        "searches": 11,
+        "clicks": 13
       },
       "daily": [
-        {
-          "date": "2026-12-24",
-          "users": 16,
-          "views": 39,
-          "searches": 10,
-          "clicks": 5
-        },
         {
           "date": "2026-12-25",
           "users": 5,
@@ -71,29 +64,22 @@
           "views": 2,
           "searches": 1,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-31",
+          "users": 2,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
           {
-            "name": "おへんじ帖",
-            "author": "はしゃも｜感情構造エンジニア",
-            "category": "交流・通知を管理する",
-            "count": 2,
-            "previous": 0
-          },
-          {
             "name": "Observe",
             "author": "はしゃも｜感情構造エンジニア",
             "category": "活動を分析・記録する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "note_work（note制作フォルダ）",
-            "author": "ふな",
-            "category": "保存・管理する",
             "count": 1,
             "previous": 0
           },
@@ -105,29 +91,15 @@
             "previous": 0
           },
           {
-            "name": "noteフォロー片想い両想い",
-            "author": "beer",
-            "category": "交流・通知を管理する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "おへんじ帖MCP",
+            "name": "おへんじ帖",
             "author": "はしゃも｜感情構造エンジニア",
             "category": "交流・通知を管理する",
             "count": 1,
-            "previous": 0
+            "previous": 1
           },
           {
             "name": "レイニャ式「記事棚卸しツール」Ver.1.1",
             "author": "灯の旅人｜創作と人の心を観測する人",
-            "category": "活動を分析・記録する",
-            "count": 1,
-            "previous": 0
-          },
-          {
-            "name": "積み上げノート",
-            "author": "はしゃも｜感情構造エンジニア",
             "category": "活動を分析・記録する",
             "count": 1,
             "previous": 0
@@ -138,7 +110,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 12
+        "withheld": 2
       },
       "zeroSearches": {
         "status": "ok",
@@ -149,64 +121,22 @@
         "status": "ok",
         "rows": [
           {
-            "name": "記事を書く・編集する",
-            "kind": "カテゴリ",
-            "count": 5,
-            "previous": 3
-          },
-          {
             "name": "活動を分析・記録する",
-            "kind": "カテゴリ",
-            "count": 4,
-            "previous": 0
-          },
-          {
-            "name": "交流・通知を管理する",
-            "kind": "カテゴリ",
-            "count": 3,
-            "previous": 0
-          },
-          {
-            "name": "データを取得・出力する",
-            "kind": "カテゴリ",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "保存・管理する",
-            "kind": "カテゴリ",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "無料",
-            "kind": "料金",
-            "count": 2,
-            "previous": 3
-          },
-          {
-            "name": "画像・デザインを作る",
-            "kind": "カテゴリ",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "表示・操作環境を変える",
             "kind": "カテゴリ",
             "count": 2,
             "previous": 2
           },
           {
-            "name": "記事を探す・読む",
-            "kind": "カテゴリ",
-            "count": 2,
-            "previous": 0
-          },
-          {
-            "name": "月額・メンバーシップ",
+            "name": "無料",
             "kind": "料金",
             "count": 1,
-            "previous": 0
+            "previous": 4
+          },
+          {
+            "name": "記事を書く・編集する",
+            "kind": "カテゴリ",
+            "count": 1,
+            "previous": 7
           }
         ],
         "withheld": 0
@@ -214,7 +144,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 11
+          "count": 8
         },
         {
           "name": "検索エンジン",
@@ -222,7 +152,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 38
+          "count": 17
         },
         {
           "name": "その他",
@@ -230,37 +160,30 @@
         }
       ],
       "audience": {
-        "new": 17,
-        "returning": 5
+        "new": 7,
+        "returning": 3
       }
     },
     "30": {
-      "start": "2026-12-01",
-      "end": "2026-12-30",
-      "previousStart": "2026-11-01",
-      "previousEnd": "2026-11-30",
+      "start": "2026-12-02",
+      "end": "2026-12-31",
+      "previousStart": "2026-11-02",
+      "previousEnd": "2026-12-01",
       "current": {
-        "users": 36,
-        "sessions": 216,
-        "views": 323,
+        "users": 37,
+        "sessions": 218,
+        "views": 325,
         "searches": 17,
         "clicks": 22
       },
       "previous": {
         "users": 10,
-        "sessions": 41,
-        "views": 86,
+        "sessions": 40,
+        "views": 85,
         "searches": 17,
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-12-01",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-12-02",
           "users": 1,
@@ -463,6 +386,13 @@
           "views": 2,
           "searches": 1,
           "clicks": 1
+        },
+        {
+          "date": "2026-12-31",
+          "users": 2,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -620,7 +550,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 23
+          "count": 25
         },
         {
           "name": "検索エンジン",
@@ -636,15 +566,15 @@
         }
       ],
       "audience": {
-        "new": 31,
+        "new": 32,
         "returning": 11
       }
     },
     "today": {
-      "start": "2026-12-31",
-      "end": "2026-12-31",
-      "previousStart": "2026-12-30",
-      "previousEnd": "2026-12-30",
+      "start": "2027-01-01",
+      "end": "2027-01-01",
+      "previousStart": "2026-12-31",
+      "previousEnd": "2026-12-31",
       "current": {
         "users": 0,
         "sessions": 0,
@@ -653,15 +583,15 @@
         "clicks": 0
       },
       "previous": {
-        "users": 1,
-        "sessions": 1,
-        "views": 2,
-        "searches": 1,
-        "clicks": 1
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
+        "searches": 0,
+        "clicks": 0
       },
       "daily": [
         {
-          "date": "2026-12-31",
+          "date": "2027-01-01",
           "users": 0,
           "views": 0,
           "searches": 0,
@@ -710,7 +640,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 15
+      "throughHour": 1
     }
   },
   "warnings": []
