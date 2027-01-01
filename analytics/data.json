@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T16:21:49.887968+00:00",
+  "generatedAt": "2027-01-01T01:22:30.708172+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -10,9 +10,9 @@
       "previousEnd": "2026-12-24",
       "current": {
         "users": 9,
-        "sessions": 25,
-        "views": 40,
-        "searches": 2,
+        "sessions": 26,
+        "views": 42,
+        "searches": 7,
         "clicks": 4
       },
       "previous": {
@@ -68,8 +68,8 @@
         {
           "date": "2026-12-31",
           "users": 2,
-          "views": 2,
-          "searches": 0,
+          "views": 4,
+          "searches": 5,
           "clicks": 0
         }
       ],
@@ -110,12 +110,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 2
+        "withheld": 7
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 0
+        "withheld": 5
       },
       "filters": {
         "status": "ok",
@@ -144,7 +144,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 8
+          "count": 9
         },
         {
           "name": "検索エンジン",
@@ -156,7 +156,7 @@
         },
         {
           "name": "その他",
-          "count": 0
+          "count": 1
         }
       ],
       "audience": {
@@ -171,9 +171,9 @@
       "previousEnd": "2026-12-01",
       "current": {
         "users": 37,
-        "sessions": 218,
-        "views": 325,
-        "searches": 17,
+        "sessions": 219,
+        "views": 327,
+        "searches": 22,
         "clicks": 22
       },
       "previous": {
@@ -390,8 +390,8 @@
         {
           "date": "2026-12-31",
           "users": 2,
-          "views": 2,
-          "searches": 0,
+          "views": 4,
+          "searches": 5,
           "clicks": 0
         }
       ],
@@ -474,12 +474,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 17
+        "withheld": 22
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 2
+        "withheld": 7
       },
       "filters": {
         "status": "ok",
@@ -550,7 +550,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 25
+          "count": 26
         },
         {
           "name": "検索エンジン",
@@ -562,7 +562,7 @@
         },
         {
           "name": "その他",
-          "count": 2
+          "count": 3
         }
       ],
       "audience": {
@@ -640,7 +640,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 1
+      "throughHour": 10
     }
   },
   "warnings": []
