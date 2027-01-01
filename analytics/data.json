@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T12:44:27.576431+00:00",
+  "generatedAt": "2027-01-01T22:14:02.163781+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-25",
-      "end": "2026-12-31",
-      "previousStart": "2026-12-18",
-      "previousEnd": "2026-12-24",
+      "start": "2026-12-26",
+      "end": "2027-01-01",
+      "previousStart": "2026-12-19",
+      "previousEnd": "2026-12-25",
       "current": {
-        "users": 9,
-        "sessions": 26,
-        "views": 42,
+        "users": 8,
+        "sessions": 16,
+        "views": 21,
         "searches": 7,
-        "clicks": 4
+        "clicks": 3
       },
       "previous": {
-        "users": 21,
-        "sessions": 73,
-        "views": 129,
+        "users": 24,
+        "sessions": 82,
+        "views": 144,
         "searches": 11,
-        "clicks": 13
+        "clicks": 14
       },
       "daily": [
-        {
-          "date": "2026-12-25",
-          "users": 5,
-          "views": 23,
-          "searches": 0,
-          "clicks": 1
-        },
         {
           "date": "2026-12-26",
           "users": 0,
@@ -71,18 +64,18 @@
           "views": 4,
           "searches": 5,
           "clicks": 0
+        },
+        {
+          "date": "2027-01-01",
+          "users": 1,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
         "status": "ok",
         "rows": [
-          {
-            "name": "Observe",
-            "author": "はしゃも｜感情構造エンジニア",
-            "category": "活動を分析・記録する",
-            "count": 1,
-            "previous": 0
-          },
           {
             "name": "noteを縦書きに変えるツール",
             "author": "藍月乃音（あいつき）",
@@ -123,8 +116,8 @@
           {
             "name": "活動を分析・記録する",
             "kind": "カテゴリ",
-            "count": 2,
-            "previous": 2
+            "count": 1,
+            "previous": 3
           },
           {
             "name": "無料",
@@ -144,7 +137,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 9
+          "count": 10
         },
         {
           "name": "検索エンジン",
@@ -152,7 +145,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 17
+          "count": 6
         },
         {
           "name": "その他",
@@ -160,37 +153,30 @@
         }
       ],
       "audience": {
-        "new": 7,
+        "new": 4,
         "returning": 4
       }
     },
     "30": {
-      "start": "2026-12-02",
-      "end": "2026-12-31",
-      "previousStart": "2026-11-02",
-      "previousEnd": "2026-12-01",
+      "start": "2026-12-03",
+      "end": "2027-01-01",
+      "previousStart": "2026-11-03",
+      "previousEnd": "2026-12-02",
       "current": {
         "users": 37,
         "sessions": 219,
         "views": 327,
-        "searches": 22,
+        "searches": 19,
         "clicks": 22
       },
       "previous": {
         "users": 10,
         "sessions": 40,
         "views": 85,
-        "searches": 17,
+        "searches": 20,
         "clicks": 4
       },
       "daily": [
-        {
-          "date": "2026-12-02",
-          "users": 1,
-          "views": 2,
-          "searches": 3,
-          "clicks": 0
-        },
         {
           "date": "2026-12-03",
           "users": 1,
@@ -393,6 +379,13 @@
           "views": 4,
           "searches": 5,
           "clicks": 0
+        },
+        {
+          "date": "2027-01-01",
+          "users": 1,
+          "views": 2,
+          "searches": 0,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -474,12 +467,12 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 22
+        "withheld": 19
       },
       "zeroSearches": {
         "status": "ok",
         "rows": [],
-        "withheld": 7
+        "withheld": 6
       },
       "filters": {
         "status": "ok",
@@ -550,7 +543,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 26
+          "count": 28
         },
         {
           "name": "検索エンジン",
@@ -558,7 +551,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 191
+          "count": 189
         },
         {
           "name": "その他",
@@ -571,29 +564,29 @@
       }
     },
     "today": {
-      "start": "2027-01-01",
-      "end": "2027-01-01",
-      "previousStart": "2026-12-31",
-      "previousEnd": "2026-12-31",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "previousStart": "2027-01-01",
+      "previousEnd": "2027-01-01",
       "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 1,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
-        "users": 2,
-        "sessions": 2,
-        "views": 2,
+        "users": 0,
+        "sessions": 0,
+        "views": 0,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
-          "date": "2027-01-01",
-          "users": 1,
-          "views": 1,
+          "date": "2027-01-02",
+          "users": 0,
+          "views": 0,
           "searches": 0,
           "clicks": 0
         }
@@ -621,7 +614,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 1
+          "count": 0
         },
         {
           "name": "検索エンジン",
@@ -640,7 +633,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 21
+      "throughHour": 7
     }
   },
   "warnings": []
