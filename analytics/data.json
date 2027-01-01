@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T01:22:30.708172+00:00",
+  "generatedAt": "2027-01-01T12:44:27.576431+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
@@ -156,12 +156,12 @@
         },
         {
           "name": "その他",
-          "count": 1
+          "count": 0
         }
       ],
       "audience": {
         "new": 7,
-        "returning": 3
+        "returning": 4
       }
     },
     "30": {
@@ -562,12 +562,12 @@
         },
         {
           "name": "その他",
-          "count": 3
+          "count": 2
         }
       ],
       "audience": {
         "new": 32,
-        "returning": 11
+        "returning": 12
       }
     },
     "today": {
@@ -576,24 +576,24 @@
       "previousStart": "2026-12-31",
       "previousEnd": "2026-12-31",
       "current": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 1,
+        "sessions": 1,
+        "views": 1,
         "searches": 0,
         "clicks": 0
       },
       "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
+        "users": 2,
+        "sessions": 2,
+        "views": 2,
         "searches": 0,
         "clicks": 0
       },
       "daily": [
         {
           "date": "2027-01-01",
-          "users": 0,
-          "views": 0,
+          "users": 1,
+          "views": 1,
           "searches": 0,
           "clicks": 0
         }
@@ -621,7 +621,7 @@
       "sources": [
         {
           "name": "note",
-          "count": 0
+          "count": 1
         },
         {
           "name": "検索エンジン",
@@ -640,7 +640,7 @@
         "new": 0,
         "returning": 0
       },
-      "throughHour": 10
+      "throughHour": 21
     }
   },
   "warnings": []
