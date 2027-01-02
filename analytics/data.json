@@ -1,35 +1,28 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T06:00:42.372450+00:00",
+  "generatedAt": "2027-01-02T15:17:19.608573+00:00",
   "timezone": "Asia/Tokyo",
   "periods": {
     "7": {
-      "start": "2026-12-26",
-      "end": "2027-01-01",
-      "previousStart": "2026-12-19",
-      "previousEnd": "2026-12-25",
+      "start": "2026-12-27",
+      "end": "2027-01-02",
+      "previousStart": "2026-12-20",
+      "previousEnd": "2026-12-26",
       "current": {
         "users": 8,
-        "sessions": 16,
-        "views": 21,
-        "searches": 7,
+        "sessions": 17,
+        "views": 23,
+        "searches": 8,
         "clicks": 3
       },
       "previous": {
-        "users": 24,
-        "sessions": 82,
-        "views": 144,
+        "users": 23,
+        "sessions": 74,
+        "views": 126,
         "searches": 11,
-        "clicks": 14
+        "clicks": 8
       },
       "daily": [
-        {
-          "date": "2026-12-26",
-          "users": 0,
-          "views": 0,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-12-27",
           "users": 1,
@@ -71,6 +64,13 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2027-01-02",
+          "users": 1,
+          "views": 2,
+          "searches": 1,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -103,7 +103,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 7
+        "withheld": 8
       },
       "zeroSearches": {
         "status": "ok",
@@ -145,7 +145,7 @@
         },
         {
           "name": "直接アクセス",
-          "count": 6
+          "count": 7
         },
         {
           "name": "その他",
@@ -158,32 +158,25 @@
       }
     },
     "30": {
-      "start": "2026-12-03",
-      "end": "2027-01-01",
-      "previousStart": "2026-11-03",
-      "previousEnd": "2026-12-02",
+      "start": "2026-12-04",
+      "end": "2027-01-02",
+      "previousStart": "2026-11-04",
+      "previousEnd": "2026-12-03",
       "current": {
         "users": 37,
         "sessions": 219,
         "views": 327,
-        "searches": 19,
+        "searches": 20,
         "clicks": 22
       },
       "previous": {
-        "users": 10,
-        "sessions": 40,
-        "views": 85,
-        "searches": 20,
-        "clicks": 4
+        "users": 9,
+        "sessions": 38,
+        "views": 77,
+        "searches": 17,
+        "clicks": 1
       },
       "daily": [
-        {
-          "date": "2026-12-03",
-          "users": 1,
-          "views": 2,
-          "searches": 0,
-          "clicks": 0
-        },
         {
           "date": "2026-12-04",
           "users": 1,
@@ -386,6 +379,13 @@
           "views": 2,
           "searches": 0,
           "clicks": 0
+        },
+        {
+          "date": "2027-01-02",
+          "users": 1,
+          "views": 2,
+          "searches": 1,
+          "clicks": 0
         }
       ],
       "tools": {
@@ -467,7 +467,7 @@
       "keywords": {
         "status": "ok",
         "rows": [],
-        "withheld": 19
+        "withheld": 20
       },
       "zeroSearches": {
         "status": "ok",
@@ -505,7 +505,7 @@
             "name": "交流・通知を管理する",
             "kind": "カテゴリ",
             "count": 3,
-            "previous": 2
+            "previous": 1
           },
           {
             "name": "データを取得・出力する",
@@ -564,76 +564,8 @@
       }
     },
     "today": {
-      "start": "2027-01-02",
-      "end": "2027-01-02",
-      "previousStart": "2027-01-01",
-      "previousEnd": "2027-01-01",
-      "current": {
-        "users": 1,
-        "sessions": 1,
-        "views": 2,
-        "searches": 1,
-        "clicks": 0
-      },
-      "previous": {
-        "users": 0,
-        "sessions": 0,
-        "views": 0,
-        "searches": 0,
-        "clicks": 0
-      },
-      "daily": [
-        {
-          "date": "2027-01-02",
-          "users": 1,
-          "views": 2,
-          "searches": 1,
-          "clicks": 0
-        }
-      ],
-      "tools": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "keywords": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 1
-      },
-      "zeroSearches": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "filters": {
-        "status": "ok",
-        "rows": [],
-        "withheld": 0
-      },
-      "sources": [
-        {
-          "name": "note",
-          "count": 0
-        },
-        {
-          "name": "検索エンジン",
-          "count": 0
-        },
-        {
-          "name": "直接アクセス",
-          "count": 1
-        },
-        {
-          "name": "その他",
-          "count": 0
-        }
-      ],
-      "audience": {
-        "new": 0,
-        "returning": 1
-      },
-      "throughHour": 15
+      "status": "pending",
+      "reason": "今日の最初の1時間が終わると集計します"
     }
   },
   "warnings": []
