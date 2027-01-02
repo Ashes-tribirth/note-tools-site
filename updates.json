@@ -1,5 +1,26 @@
 [
   {
+    "date": "2027-01-02",
+    "summary": "追加9件　更新1件",
+    "changes": {
+      "added": [
+        "のびミル",
+        "note記事4項目点検スクリプト",
+        "統合小説執筆環境",
+        "markable",
+        "noteネタストッカー & 思考深掘りボード",
+        "MAOU Suno URL Converter",
+        "SNS投稿・反応管理シート",
+        "noteクラフト",
+        "note診断ツール（Apps2Craft）"
+      ],
+      "updated": [
+        "AI Anime Generator v1.5"
+      ],
+      "removed": []
+    }
+  },
+  {
     "date": "2026-12-30",
     "summary": "追加15件　更新3件",
     "changes": {
