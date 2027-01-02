@@ -128,7 +128,7 @@ function deriveStatus(rawStatus = '') {
     rawStatus.includes('一部無料') ||
     rawStatus.includes('無料体験') ||
     rawStatus.includes('リポストで無料') ||
-    rawStatus.includes('API利用料別')
+    (rawStatus.includes('API利用料別') && !rawStatus.startsWith('有料'))
   ) {
     priceCategory = '条件付き無料';
   } else if (rawStatus.startsWith('無料')) {
